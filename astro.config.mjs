@@ -4,9 +4,12 @@ import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 
-// TODO(Phase 2): replace with the confirmed production domain.
-// This value drives canonical URLs, sitemap entries, RSS links and JSON-LD.
-const SITE_URL = "https://www.example.com";
+// ASSUMPTION: inferred from this repository's folder name
+// (C:\Projects\pritishbanerjee.com), not explicitly confirmed. Update
+// if the real production domain differs — this value drives canonical
+// URLs, sitemap entries, RSS links and JSON-LD, and must stay in sync
+// with SITE.url in src/data/site.ts.
+const SITE_URL = "https://www.pritishbanerjee.com";
 
 export default defineConfig({
   site: SITE_URL,
