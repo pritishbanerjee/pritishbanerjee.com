@@ -1,0 +1,243 @@
+# Executive Website — Phase 0 (Foundation)
+
+Personal executive/recruiter-facing site built with Astro, Tailwind CSS v4,
+TypeScript and MDX. This README documents what Phase 0 built, the
+conventions every future phase must follow, and what remains before the
+site is content-complete.
+
+This is not a portfolio or agency site. It is the executive brand site of
+one person, aimed at senior international SEO/growth leadership roles. See
+"Architecture reference" below for the full frozen design/IA document this
+implementation follows.
+
+## Status
+
+Phase 0 (Foundation / Core Shell) is complete: project scaffold, design
+tokens, layouts, reusable components, SEO/GEO infrastructure, and
+deployment config. **No content pages exist yet** — Home, About, Interactive
+Resume, Case Studies, Insights, Testimonials and Contact are explicitly out
+of scope for this phase and are built in Phase 2 onward.
+
+The only route in `src/pages/` right now is a temporary placeholder
+`index.astro`, which exists solely to prove the build/deploy pipeline works
+end-to-end. It will be fully replaced in Phase 2 — do not build on top of
+it, and do not treat its markup as a style reference for the real homepage.
+
+## Tech stack
+
+| Concern | Choice | Why |
+|---|---|---|
+| Framework | Astro 7 | Zero-JS-by-default static output — the biggest lever for Core Web Vitals |
+| Styling | Tailwind CSS v4 (`@tailwindcss/vite`) | CSS-first config, no separate `tailwind.config.*` file |
+| Content | Astro Content Collections (Content Layer API, `glob()` loader) | Type-safe frontmatter, validated at build time |
+| Long-form format | MDX | Lets case studies/insights embed a small, fixed set of real components (metric cards, callouts, timelines) instead of plain prose |
+| Language | TypeScript (strict) | Type safety across data, schema builders, components |
+| Hosting | Hostinger (static files) | See "Deployment" below |
+| CI/CD | GitHub Actions → FTP deploy | See `.github/workflows/deploy.yml` |
+
+No UI framework (React/Vue/Svelte) is installed. All interactivity (theme
+toggle, mobile nav) is plain `<script>` tags bundled by Astro — no
+client-side hydration islands exist in this codebase, and none should be
+added without a real justification for the JS cost.
+
+## Getting started
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # astro check && astro build -> dist/
+npm run preview   # serve the production build locally
+```
+
+Node 20+ required (`.nvmrc` pins 22, matching what CI uses).
+
+## Project structure
+
+```
+src/
+  content.config.ts        # Content collection schemas (Content Layer API)
+  content/
+    case-studies/           # empty in Phase 0 — .gitkeep only
+    insights/
+    testimonials/
+    certifications/
+  components/
+    layout/                 # Header, Footer, Nav, Breadcrumbs, SkipLink, ThemeToggle
+    ui/                      # Button, Badge, Card, Tag, Divider — primitives, no collection awareness
+    seo/                     # SEOHead, JsonLd
+    mdx/                     # The sanctioned MDX component vocabulary (see below)
+  layouts/
+    BaseLayout.astro         # <html>/<head>/Header/Footer shell, theme script, SEOHead
+    InsightLayout.astro      # Wraps Insights: TL;DR block, breadcrumbs, Article schema
+    CaseStudyLayout.astro    # Wraps Case Studies: Executive Summary + Results rendered
+                              #   from frontmatter in a FIXED order (see below)
+  data/
+    site.ts                  # SINGLE source of truth for name/title/social links
+    nav.ts                   # SINGLE source of truth for nav links (primary + footer)
+    seo-defaults.ts
+    schema/                  # JSON-LD builder functions (person, breadcrumb, article)
+  lib/
+    utils.ts, reading-time.ts, related-content.ts
+  pages/
+    index.astro               # TEMPORARY scaffold placeholder — see Status
+    rss.xml.ts, llms.txt.ts    # Generated from live content collections
+  styles/
+    global.css                # Design tokens (@theme), dark mode, .content-body styles
+public/
+  robots.txt, favicon.svg
+.github/workflows/deploy.yml
+```
+
+## Design tokens
+
+All color/typography/radius tokens live in `src/styles/global.css` under a
+Tailwind v4 `@theme` block — there is no `tailwind.config.*` file in this
+project (Tailwind v4 is CSS-first). Light theme is the `@theme` default;
+`.dark` overrides the same CSS custom properties, so every `bg-surface`,
+`text-ink`, `border-border`, etc. utility automatically respects whichever
+theme is active — components never branch on theme in markup.
+
+**Two placeholders that must be resolved before Phase 2 content work:**
+- `--color-accent` — a placeholder blue. Swap for the confirmed brand color.
+- `--font-sans` / `--font-mono` — currently system-stack fallbacks. Swap in
+  the licensed/self-hosted variable fonts once chosen (self-hosted
+  strongly preferred over a Google Fonts CDN for performance/privacy).
+
+## The MDX component vocabulary (important — read before writing content)
+
+Architecture §8 flagged MDX's biggest risk: if every case study can invent
+its own layout, the site becomes unmaintainable within a year. Phase 0
+enforces the fix structurally: `src/components/mdx/` contains **only six
+components**, and long-form content should not need more than these:
+
+| Component | Use for |
+|---|---|
+| `MetricCard` | A single before/after stat |
+| `Callout` | A note or warning aside |
+| `ScreenshotFrame` | Every screenshot — consistent framing across 50+ images |
+| `Timeline` | A `<ol>` of dated milestones |
+| `BeforeAfter` | Side-by-side before/after comparison |
+| `VideoEmbed` | An embedded video (YouTube/Vimeo iframe) |
+| `ContinueExploring` | The one and only related-content module (see below) |
+
+If a future case study seems to need a seventh kind of component, treat
+that as a signal to reconsider the content rather than reaching straight
+for a new component — the vocabulary is deliberately small.
+
+## Content Authoring Guide (case studies)
+
+`CaseStudyLayout` renders **Executive Summary** and **Results** directly
+from frontmatter, in that fixed order, regardless of how the MDX body is
+written — this removes the possibility of "business impact after
+technical detail" drift by construction (architecture §7/§13), rather than
+relying on a writing guideline alone.
+
+The MDX body itself (the narrative sections between Results and Tools
+Used) should use this heading order by convention:
+
+```
+## Business Challenge
+## Technical Diagnosis
+## Strategy
+## Implementation
+## Lessons Learned
+```
+
+This isn't parsed/enforced by code — there is one author, so a documented
+convention is the appropriate amount of engineering here. If a second
+author ever joins, revisit whether this needs enforcing in code.
+
+## "Continue Exploring" — the one relate-content pattern
+
+Architecture §11 replaced "Related Posts" / "Related Content" everywhere
+with a single label and a single component: `ContinueExploring`. Do not
+introduce a second related-content component or label anywhere in the
+site — every future page (Resources, Now, etc.) that needs cross-links
+should reuse this one. `src/lib/related-content.ts` provides a simple
+tag-overlap ranking function to compute candidates automatically; manual
+`relatedInsights`/`relatedCaseStudies` frontmatter overrides take priority
+where authored.
+
+## SEO / GEO infrastructure
+
+- **`SEOHead.astro`** — every page's only source of `<title>`, meta
+  description, canonical URL, OpenGraph, and Twitter Card tags. Never edit
+  `<head>` ad hoc in a page.
+- **`JsonLd.astro`** + `src/data/schema/*.ts` — all JSON-LD is built in
+  `data/schema/`, never inline in a component. `person.ts` is the canonical
+  entity representation referenced everywhere (GEO/Entity SEO — consistent
+  entity signals matter more than keyword diversity).
+- **`Breadcrumbs.astro`** — renders the visible trail and its
+  `BreadcrumbList` JSON-LD from the exact same array, so they cannot drift.
+- **Sitemap** — `@astrojs/sitemap` integration, fully automatic.
+- **`robots.txt`** — static file in `public/`, points at the sitemap.
+- **`llms.txt`** — `src/pages/llms.txt.ts`, rebuilt at build time from live
+  `case-studies`/`insights` collections, so it never needs manual upkeep.
+- **RSS** — `src/pages/rss.xml.ts`, feeds from the `insights` collection.
+- **Dark mode** — class-based (`.dark` on `<html>`), applied by a
+  render-blocking inline script in `BaseLayout` to prevent a flash of the
+  wrong theme; toggled by `ThemeToggle.astro` with no framework runtime.
+
+All four (sitemap, robots, llms.txt, RSS) will start reflecting real
+content the moment Phase 2 content is authored — none of this
+infrastructure needs to be touched again.
+
+## Deployment
+
+GitHub Actions (`.github/workflows/deploy.yml`) builds on every push to
+`main` and deploys `dist/` to Hostinger over FTPS
+(`SamKirkland/FTP-Deploy-Action`). Required repo secrets:
+
+- `HOSTINGER_FTP_SERVER`
+- `HOSTINGER_FTP_USERNAME`
+- `HOSTINGER_FTP_PASSWORD`
+- `HOSTINGER_REMOTE_DIR` (e.g. `/public_html/`)
+
+**Open item:** this assumes Hostinger shared hosting (static file serving
+only), which matches Astro's static output. If the Hostinger plan is
+Node-capable (VPS/Cloud) and Git-based deployment is preferred instead,
+replace this workflow accordingly — flagged in architecture §19/§13 and
+not yet confirmed.
+
+## Git branch strategy
+
+- `main` — always production, auto-deploys.
+- `dev` — integration branch.
+- `feature/*` — one branch per unit of engineering work.
+- `content/*` — content-only additions (new case study, new insight),
+  kept separate from code changes for easier review.
+
+## What's explicitly NOT in Phase 0
+
+Per the phase scope, none of these exist yet — they are Phase 2+:
+
+- Home, About, Interactive Resume, Case Studies, Insights, Testimonials,
+  Certifications, Contact pages
+- Any actual content entries (all four collections are empty)
+- Resources and Now pages (Phase 5, per architecture §9/§10)
+- Search (Pagefind — not yet decided for v1)
+- OG image generation (currently points at a non-existent
+  `/og-default.png` — add a real default image before Phase 2 ships)
+
+## Open decisions carried forward (from the frozen architecture)
+
+These block Phase 2 content work and should be resolved before then:
+
+1. Final production domain (`SITE_URL` in `astro.config.mjs` and
+   `SITE.url` in `src/data/site.ts` are both placeholders — must match).
+2. Case study confidentiality/anonymization policy.
+3. Career metrics for the homepage (§6 of the architecture doc).
+4. Brand accent color and final font choice.
+5. Contact form backend (static hosting has no native handler).
+6. Hostinger plan capability (confirms the deployment method above).
+7. Resume format finalization (HTML canonical, PDF as generated export —
+   decided architecturally, not yet implemented since Resume isn't built).
+
+## Next session: Phase 2 scope
+
+Phase 1 (this session) covered Foundation + Core Shell together. The next
+implementation session should build, in order: Home, About, Interactive
+Resume, 2–3 case studies, 2–3 Insights — using this scaffold's layouts and
+MDX component vocabulary as-is. Bring your CV, screenshots, metrics, and
+decisions on the open items above; nothing in this scaffold needs to
+change to start that work.
