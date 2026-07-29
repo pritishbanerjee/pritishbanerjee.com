@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# TODO(Phase 2): update once the production domain is confirmed —
+# must match astro.config.mjs `site`.
+Sitemap: https://www.example.com/sitemap-index.xml
