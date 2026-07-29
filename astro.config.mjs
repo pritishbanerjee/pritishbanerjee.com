@@ -11,7 +11,15 @@ const SITE_URL = "https://www.example.com";
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: "never",
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    sitemap({
+      // /design-system is a real route (contributor-only component
+      // reference — see its own file header for why) but should never
+      // appear in the sitemap alongside actual site content.
+      filter: (page) => !page.includes("/design-system"),
+    }),
+  ],
   vite: {
     // Tailwind v4 ships as a Vite plugin rather than an Astro
     // integration — this is the current documented Astro + Tailwind
@@ -39,6 +47,12 @@ export default defineConfig({
         light: "github-light",
         dark: "github-dark",
       },
+      // Shiki's dual-theme output defaults to switching via
+      // prefers-color-scheme, which would ignore ThemeToggle's
+      // explicit .dark class. defaultColor: false disables that
+      // built-in switch so global.css can drive it off the same
+      // class-based mechanism every other token uses instead.
+      defaultColor: false,
       wrap: true,
     },
   },

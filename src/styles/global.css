@@ -14,12 +14,11 @@
  * tailwind.config.* file). Each --color-* variable below both
  * generates a utility (bg-surface, text-ink, border-border, etc.)
  * AND remains a live CSS custom property, so the .dark overrides
- * further down still work via normal cascade — same mechanism as
- * before, just declared in CSS instead of a JS config object.
+ * further down still work via normal cascade.
  *
  * Palette intent (architecture §14): near-black/near-white base, one
  * restrained accent, no decorative gradients or multi-accent schemes.
- * Brand accent color is a placeholder (TODO Phase 1 content pass) —
+ * Brand accent color is a placeholder (TODO Phase 2 content pass) —
  * swap --color-accent once a final brand color is confirmed.
  */
 @theme {
@@ -30,10 +29,15 @@
   --color-border: #e4e4e7;
   --color-accent: #2563eb; /* placeholder accent — confirm brand color */
   --color-accent-ink: #ffffff;
+  /* The one deliberate exception to "single accent" (architecture
+     §14): form validation needs a color distinct from links/accent,
+     or an error state reads as just another link. Used only by form
+     controls — never as a second brand/decorative color. */
+  --color-error: #dc2626;
 
-  /* TODO(Phase 1 content pass): swap in the licensed/self-hosted
+  /* TODO(Phase 2 content pass): swap in the licensed/self-hosted
      variable fonts once selected. Falling back to system stacks
-     keeps Phase 0 dependency-free and fast by default. */
+     keeps this dependency-free and fast by default. */
   --font-sans: "Inter var", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
 
@@ -41,6 +45,13 @@
   --radius: 6px;
   --radius-md: 8px;
 
+  /*
+   * Two container widths, used consistently via <Container /> and
+   * .content-body rather than each page picking its own max-w-*:
+   *   - shell: the page-level width (header, footer, section content)
+   *   - prose: narrower reading width for long-form MDX body text
+   */
+  --max-width-shell: 70rem; /* 1120px */
   --max-width-prose: 72ch;
 }
 
@@ -52,6 +63,7 @@
   --color-border: #27272a;
   --color-accent: #60a5fa;
   --color-accent-ink: #0a0a0b;
+  --color-error: #f87171;
 }
 
 @layer base {
@@ -77,10 +89,13 @@
   }
 
   /* Visible focus state everywhere — no outline: none without a
-     replacement (accessibility standard, architecture §18). */
+     replacement (accessibility standard, architecture §18). Applied
+     globally so a future form control or link never needs to declare
+     its own focus style. */
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
+    border-radius: var(--radius-sm);
   }
 
   h1,
@@ -104,11 +119,101 @@
 
 @layer components {
   /*
+   * Typography scale
+   * -----------------
+   * Named heading/label classes so pages compose consistent type
+   * instead of repeating raw utility combinations. Before this, three
+   * different pages each wrote their own "text-3xl font-semibold
+   * tracking-tight" and three different "small uppercase label"
+   * treatments existed side by side — these classes are the fix.
+   */
+
+  /* Page-level H1: scales up on larger viewports (responsive
+     typography — the previous single text-3xl never scaled). */
+  .h1 {
+    font-size: 1.875rem; /* text-3xl */
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    line-height: 1.2;
+  }
+  @media (min-width: 640px) {
+    .h1 {
+      font-size: 2.25rem; /* sm:text-4xl */
+    }
+  }
+
+  /* Mid-weight subsection heading — "Key takeaways", "Continue
+     Exploring", "Executive Summary". One treatment, not three. */
+  .section-heading {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  /* Small uppercase mono label — category kickers, field labels
+     ("Industry", "Role"), and the Results/Tools Used section markers.
+     Every "text-xs uppercase tracking-wide" instance in the codebase
+     should use this instead of repeating the raw utilities. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-muted);
+  }
+  .eyebrow-accent {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+  }
+
+  /* Standalone inline link treatment, for links outside .content-body
+     (e.g. "View all case studies"). Prose links are styled separately
+     below since they need underline-by-default for accessibility in
+     running text. */
+  .text-link {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-underline-offset: 2px;
+    transition: color 150ms ease;
+  }
+  .text-link:hover {
+    color: var(--color-accent);
+  }
+
+  /*
+   * Data table — shared by long-form MDX tables (.content-body table)
+   * and any standalone table a future page renders outside prose.
+   * One rule set, two call sites, via a grouped selector.
+   */
+  .content-body table,
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+  .content-body th,
+  .content-body td,
+  .data-table th,
+  .data-table td {
+    border: 1px solid var(--color-border);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+  }
+  .content-body th,
+  .data-table th {
+    background-color: var(--color-surface-raised);
+    font-weight: 600;
+  }
+
+  /*
    * Long-form MDX body styling for case studies and insights.
    * Deliberately hand-rolled instead of pulling in
    * @tailwindcss/typography — the ruleset here is small and stable
-   * enough that a dependency isn't justified (architecture: avoid
-   * unnecessary dependencies).
+   * enough that a dependency isn't justified.
    */
   .content-body {
     max-width: none;
@@ -139,6 +244,7 @@
     color: var(--color-ink);
     text-decoration: underline;
     text-underline-offset: 2px;
+    transition: color 150ms ease;
   }
   .content-body a:hover {
     color: var(--color-accent);
@@ -163,17 +269,6 @@
     border-radius: var(--radius);
     border: 1px solid var(--color-border);
   }
-  .content-body table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.875rem;
-  }
-  .content-body th,
-  .content-body td {
-    border: 1px solid var(--color-border);
-    padding: 0.5rem 0.75rem;
-    text-align: left;
-  }
   .content-body code {
     border-radius: var(--radius-sm);
     background-color: var(--color-surface-raised);
@@ -188,6 +283,80 @@
     background-color: var(--color-surface-raised);
     padding: 1rem;
   }
+  /* Shiki wraps code fences in <pre class="astro-code">; code that
+     lives inside a fence shouldn't get the inline-code chip styling
+     above. */
+  .content-body pre code {
+    border-radius: 0;
+    background-color: transparent;
+    padding: 0;
+    font-size: 0.875rem;
+  }
+
+  /*
+   * Form primitives — shared by Input, Textarea and Label. Declared
+   * once here so those three components stay thin wrappers instead of
+   * each carrying its own copy of the field chrome.
+   */
+  .form-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    margin-bottom: 0.375rem;
+  }
+  .form-control {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  .form-control::placeholder {
+    color: var(--color-ink-muted);
+  }
+  .form-control:hover {
+    border-color: color-mix(in srgb, var(--color-ink) 30%, var(--color-border));
+  }
+  .form-control:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .form-hint {
+    margin-top: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--color-ink-muted);
+  }
+  .form-error {
+    margin-top: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--color-error);
+  }
+}
+
+/*
+ * Shiki dual-theme code blocks
+ * ----------------------------
+ * astro.config.mjs sets shikiConfig.defaultColor: false so Shiki emits
+ * both light and dark color variables without its own media-query
+ * switch. This is the documented Astro pattern for pairing that with
+ * class-based dark mode: re-point the light-mode variables at the
+ * dark-mode values whenever an ancestor has the .dark class.
+ */
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
