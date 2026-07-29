@@ -1,0 +1,118 @@
+---
+import Container from "@components/layout/Container.astro";
+import Card from "@components/ui/Card.astro";
+import Tag from "@components/ui/Tag.astro";
+
+/**
+ * Homepage section 2 of the revised order (see index.astro for the
+ * full sequence and the reasoning behind it). Built ahead of Featured
+ * Case Studies, Interactive Resume, Testimonials and Latest Insights
+ * because it's the only remaining section that doesn't depend on a
+ * content collection that's still empty — every item below is
+ * regrouped verbatim from Pritish_Banerjee_Resume_2026's Core
+ * Competencies and Technical Skills & Tools sections. Nothing here is
+ * invented; the four cluster names are my own organizing labels, the
+ * items inside each are the resume's own wording.
+ *
+ * Cluster cards are deliberately not links: an "AI Search & GEO" card
+ * pointing at an Insights category page that doesn't exist yet would
+ * repeat the exact dead-link problem already fixed on the Hero's
+ * secondary CTA.
+ */
+const clusters = [
+  {
+    title: "Technical SEO & Architecture",
+    items: [
+      "Crawl & Indexation Strategy",
+      "Website Migrations",
+      "Core Web Vitals",
+      "Schema & Structured Data",
+      "JavaScript SEO",
+      "Multi-Site SEO Management",
+    ],
+  },
+  {
+    title: "AI Search & GEO",
+    items: [
+      "Generative Engine Optimization (GEO)",
+      "AI Search & LLM Optimization",
+      "Entity SEO & Knowledge Graph Optimization",
+      "Semantic SEO & Topical Authority",
+      "Search Everywhere Optimization",
+    ],
+  },
+  {
+    title: "Growth Strategy & Recovery",
+    items: [
+      "SEO Strategy & Roadmapping",
+      "Penalty Recovery",
+      "Keyword Research & Search Intent Mapping",
+      "Content Strategy",
+      "Link Acquisition & Digital PR",
+      "eCommerce SEO",
+      "Local SEO & Google Business Profile",
+      "Conversion Rate Optimization",
+    ],
+  },
+  {
+    title: "Leadership & Governance",
+    items: [
+      "SEO Governance",
+      "SEO Automation",
+      "Analytics & Reporting",
+      "Stakeholder Management",
+      "Team Leadership",
+    ],
+  },
+];
+
+const tools = [
+  "GA4",
+  "Google Search Console",
+  "Looker Studio",
+  "Google Tag Manager",
+  "Screaming Frog",
+  "Ahrefs",
+  "SEMrush",
+  "Moz",
+  "WordPress",
+  "WooCommerce",
+  "Shopify",
+  "Yoast SEO",
+  "Rank Math",
+  "Firecrawl",
+  "Apify",
+];
+---
+
+<section class="border-b border-border">
+  <Container class="py-20 md:py-28">
+    <h2 class="h2">Core Technical Expertise</h2>
+    <p class="mt-4 max-w-prose leading-relaxed text-ink-muted">
+      The technical and strategic disciplines I lead end-to-end — not
+      delegated, not outsourced.
+    </p>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      {clusters.map((cluster) => (
+        <Card padding="md">
+          <h3 class="section-heading">{cluster.title}</h3>
+          <ul class="mt-4 space-y-2 text-sm text-ink-muted">
+            {cluster.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </Card>
+      ))}
+    </div>
+
+    <div class="mt-10 border-t border-border pt-8">
+      <p class="eyebrow">Tools &amp; Platforms</p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        {tools.map((tool) => (
+          <Tag label={tool} />
+        ))}
+      </div>
+    </div>
+  </Container>
+</section>

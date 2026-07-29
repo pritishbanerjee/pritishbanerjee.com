@@ -1,18 +1,32 @@
 ---
 /**
- * Homepage — hero section only (this phase's scope).
+ * Homepage.
  *
- * The full homepage order per architecture §6 is: Hero -> Executive
- * Value Proposition -> Career Metrics -> Featured Case Studies ->
- * Core Technical Expertise -> Interactive Resume Preview ->
- * Testimonials -> Latest Insights -> Contact. Every section after
- * Hero is deliberately not built yet — do not add placeholder content
- * for them here; each lands in its own reviewed phase.
+ * Revised section order (supersedes the original architecture §6
+ * plan — see project notes for the full reasoning): Hero -> Featured
+ * Case Studies -> Core Technical Expertise -> Interactive Resume
+ * Preview -> Testimonials -> Latest Insights -> Closing CTA.
+ *
+ * "Executive Value Proposition" and a standalone "Career Metrics"
+ * section were cut: both duplicated content the Hero already carries
+ * (headline/paragraph and the stat bar, respectively). Richer metrics
+ * belong inside individual case studies, not a floating repeat of the
+ * same four numbers.
+ *
+ * Build order does not match display order above, because several
+ * sections depend on content collections that are still empty
+ * (case-studies, testimonials, insights) and won't ship with
+ * placeholder/invented content. Core Technical Expertise is built
+ * first because it's the only section buildable today with zero
+ * content dependency — every item in it comes straight from the
+ * resume's Core Competencies / Technical Skills sections.
  */
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Hero from "@components/home/Hero.astro";
+import CoreExpertise from "@components/home/CoreExpertise.astro";
 ---
 
 <BaseLayout title="Home" includePersonSchema>
   <Hero />
+  <CoreExpertise />
 </BaseLayout>
