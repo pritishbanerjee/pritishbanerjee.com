@@ -192,6 +192,12 @@ for a new component — the vocabulary is deliberately small.
 
 ## Content Authoring Guide (case studies)
 
+For voice, tone, reading level, sentence rhythm, technical language, and
+when to use diagrams/screenshots/tables/pull quotes, see
+`docs/case-study-editorial-style-guide.md` — that document is the
+permanent editorial standard; this section covers structure and
+mechanics only.
+
 `CaseStudyLayout` renders **Executive Summary** and **Results** directly
 from frontmatter, in that fixed order, regardless of how the MDX body is
 written — this removes the possibility of "business impact after
@@ -347,10 +353,14 @@ more analytical depth, not less redaction.
 
 ### SEO
 
-- Title pattern: lead with the outcome, never the client — e.g. "82%
-  Organic Traffic Recovery After a Google Algorithm Penalty" rather than
-  any client- or domain-referencing title. This is also what the
-  confidentiality policy requires, not just an SEO preference.
+- Title pattern (supersedes an earlier metric-led recommendation): lead
+  with the **problem/discipline**, not a bare metric and never the
+  client — e.g. "Recovering Organic Visibility After a Major Google
+  Algorithm Impact," not "82% Organic Traffic Recovery" and not any
+  client- or domain-referencing title. See
+  `docs/case-study-editorial-style-guide.md` for the full titling
+  convention and the three approved flagship titles. The metric belongs
+  in the Executive Summary and Results, not the headline.
 - `executiveSummary` doubles as the meta description (`CaseStudyLayout`
   passes it straight to `BaseLayout`'s `description` prop) — write it as a
   standalone, quotable summary, not a teaser that only makes sense after
