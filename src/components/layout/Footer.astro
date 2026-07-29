@@ -5,6 +5,15 @@ import { SITE } from "@data/site";
 
 const year = new Date().getFullYear();
 const footerLinkClass = "text-sm text-ink-muted transition-colors hover:text-ink";
+
+// Only render social links that are actually set — shipping a
+// placeholder GitHub/Twitter URL as if it were real would mislead a
+// visitor who clicks it. See SITE.social in data/site.ts.
+const socialLinks = [
+  { label: "LinkedIn", href: SITE.social.linkedin },
+  { label: "GitHub", href: SITE.social.github },
+  { label: "X / Twitter", href: SITE.social.twitter },
+].filter((link) => link.href);
 ---
 
 <footer class="border-t border-border">
@@ -27,25 +36,19 @@ const footerLinkClass = "text-sm text-ink-muted transition-colors hover:text-ink
           }
         </ul>
       </nav>
-      <div>
-        <ul class="space-y-2">
-          <li>
-            <a href={SITE.social.linkedin} class={footerLinkClass} rel="me noopener" target="_blank">
-              LinkedIn
-            </a>
-          </li>
-          <li>
-            <a href={SITE.social.github} class={footerLinkClass} rel="me noopener" target="_blank">
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a href={SITE.social.twitter} class={footerLinkClass} rel="me noopener" target="_blank">
-              X / Twitter
-            </a>
-          </li>
-        </ul>
-      </div>
+      {socialLinks.length > 0 && (
+        <div>
+          <ul class="space-y-2">
+            {socialLinks.map((link) => (
+              <li>
+                <a href={link.href} class={footerLinkClass} rel="me noopener" target="_blank">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div>
         <ul class="space-y-2">
           {
