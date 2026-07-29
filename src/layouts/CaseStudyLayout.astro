@@ -4,6 +4,7 @@ import Container from "@components/layout/Container.astro";
 import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
 import JsonLd from "@components/seo/JsonLd.astro";
 import Tag from "@components/ui/Tag.astro";
+import Badge from "@components/ui/Badge.astro";
 import MetricCard from "@components/mdx/MetricCard.astro";
 import ContinueExploring, {
   type ContinueExploringItem,
@@ -22,6 +23,7 @@ interface Props {
   tags: string[];
   tools: string[];
   metrics: Metric[];
+  confidential?: boolean;
   publishDate: Date;
   updatedDate?: Date;
   continueExploring: ContinueExploringItem[];
@@ -36,6 +38,7 @@ const {
   tags,
   tools,
   metrics,
+  confidential = false,
   publishDate,
   updatedDate,
   continueExploring,
@@ -66,6 +69,10 @@ const caseStudySchema = buildArticleSchema(
       <Breadcrumbs items={breadcrumbItems} />
 
       <h1 class="h1">{title}</h1>
+
+      {confidential && (
+        <Badge class="mt-3">Client details withheld under NDA</Badge>
+      )}
 
       <dl class="mt-4 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
         <div>
