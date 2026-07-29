@@ -48,6 +48,14 @@ const caseStudies = defineCollection({
       image: image(),
       alt: z.string(), // required — accessibility + image SEO, no decorative filler
       caption: z.string().optional(),
+      // Default true: per the standing confidentiality policy, every
+      // screenshot is assumed to need blurring/cropping (domain,
+      // branding, nav, account/property names, user data) before it's
+      // usable at all. Set to false only for the rare screenshot that
+      // genuinely contains nothing identifying (e.g. a fully generic,
+      // unbranded chart). Drives a small "Redacted" label on
+      // ScreenshotFrame so the omission reads as deliberate.
+      redacted: z.boolean().default(true),
     });
 
     return z.object({
@@ -65,13 +73,14 @@ const caseStudies = defineCollection({
       screenshots: z.array(screenshot).default([]),
       relatedInsights: z.array(z.string()).default([]),
       relatedCaseStudies: z.array(z.string()).default([]),
-      // True when the client/company name is withheld under NDA or by
-      // discretion (matches the resume's own convention of naming some
-      // engagements and anonymizing others, e.g. "an eCommerce client").
-      // Drives a small "Client details withheld under NDA" note in
-      // CaseStudyLayout — an explicit reason reads as more credible to a
-      // recruiter than an unexplained industry-only label.
-      confidential: z.boolean().default(false),
+      // Default true: standing policy is every engagement is treated as
+      // confidential unless explicitly cleared to be named (architecture
+      // decision, not a per-entry judgment call). Drives a "Client
+      // identity withheld for confidentiality" note in CaseStudyLayout —
+      // an explicit, stated reason reads as more credible to a recruiter
+      // than silent vagueness. Set to false only for an engagement with
+      // confirmed, explicit permission to name the client.
+      confidential: z.boolean().default(true),
       ogImage: image().optional(),
       publishDate: z.date(),
       updatedDate: z.date().optional(),
