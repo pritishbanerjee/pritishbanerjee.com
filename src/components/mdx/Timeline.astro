@@ -6,6 +6,28 @@
 //   </Timeline>
 ---
 
-<ol class="space-y-4 border-l border-border pl-6">
+<ol class="timeline-list space-y-4 border-l border-border pl-6">
   <slot />
 </ol>
+
+<style>
+  /*
+   * Slotted <li> elements come straight from MDX content, so they
+   * don't carry this component's scoping attribute — :global() is
+   * required to reach them, scoped down to .timeline-list so it can't
+   * leak onto unrelated lists elsewhere on the page.
+   */
+  :global(.timeline-list > li) {
+    position: relative;
+  }
+  :global(.timeline-list > li::before) {
+    content: "";
+    position: absolute;
+    left: -1.625rem;
+    top: 0.4rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+  }
+</style>

@@ -11,7 +11,7 @@ const { image, alt, caption } = Astro.props;
 ---
 
 <figure class="my-8">
-  <div class="overflow-hidden rounded border border-border">
+  <div class="overflow-hidden rounded border border-border shadow-sm">
     <Image src={image} alt={alt} loading="lazy" class="w-full" />
   </div>
   {caption && (
