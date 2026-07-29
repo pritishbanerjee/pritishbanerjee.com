@@ -9,11 +9,11 @@ const { beforeLabel = "Before", afterLabel = "After" } = Astro.props;
 
 <div class="my-8 grid gap-4 sm:grid-cols-2">
   <div class="rounded border border-border p-4">
-    <p class="mb-2 text-xs uppercase tracking-wide text-ink-muted">{beforeLabel}</p>
+    <p class="eyebrow mb-2">{beforeLabel}</p>
     <slot name="before" />
   </div>
   <div class="rounded border border-border p-4">
-    <p class="mb-2 text-xs uppercase tracking-wide text-ink-muted">{afterLabel}</p>
+    <p class="eyebrow mb-2">{afterLabel}</p>
     <slot name="after" />
   </div>
 </div>
