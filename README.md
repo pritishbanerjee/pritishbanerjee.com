@@ -108,6 +108,67 @@ theme is active — components never branch on theme in markup.
   the licensed/self-hosted variable fonts once chosen (self-hosted
   strongly preferred over a Google Fonts CDN for performance/privacy).
 
+There is one deliberate second color, `--color-error`, used only by form
+validation states (see Forms below) — not a second brand/decorative
+accent. Two more theme tokens define layout widths: `--max-width-shell`
+(1120px, the page-level width used by `<Container />`) and
+`--max-width-prose` (72ch, long-form reading width).
+
+## Design system reference (`/design-system`)
+
+`src/pages/design-system.astro` renders every component on one page —
+color tokens, typography, buttons, cards, badges, tags, callouts, metric
+cards, screenshot frames, timelines, tables, code blocks, and forms.
+Run `npm run dev` and open `/design-system` to review changes, or to see
+what's available before building a new page.
+
+It's a real route (this is a fully static site with no SSR adapter, so
+there's no way to make a page dev-only and have it vanish from the
+production build), but it's harmless in production: `noindex` is set on
+it, and it's excluded from the sitemap via the `filter` option in
+`astro.config.mjs`. It ships as an unlinked static file — not ideal, but
+an honest tradeoff rather than fighting the static-build model.
+
+## Typography and layout primitives
+
+A few shared classes exist specifically so pages compose consistent type
+instead of each one reinventing "small uppercase label" or "page heading."
+Use these instead of repeating the underlying utilities:
+
+| Class | Use for |
+|---|---|
+| `.h1` | Page-level heading (responsive: scales up at `sm:`) |
+| `.section-heading` | Mid-weight subsection heading (Key Takeaways, Executive Summary, Continue Exploring) |
+| `.eyebrow` / `.eyebrow-accent` | Small uppercase mono label (category kickers, field labels, Results/Tools Used markers) |
+| `.text-link` | Standalone inline link outside prose (prose links are styled separately in `.content-body`) |
+| `.data-table` | Table styling outside `.content-body` (shares rules with prose tables via a grouped selector) |
+
+`<Container width="shell" | "prose" />` (`src/components/layout/Container.astro`)
+is the single source for page-level max-width + horizontal padding. Header,
+Footer, the placeholder homepage, and both content layouts all use it —
+no page should hand-write `mx-auto max-w-* px-6` again.
+
+## Forms
+
+`Input`, `Textarea`, `Label` and `FormField` live in `src/components/ui/`.
+`FormField` is the one to reach for in practice — it composes a label, the
+control (`multiline` switches between `Input` and `Textarea`), and one
+hint-or-error message, wiring `aria-describedby` and `aria-invalid`
+server-side with no client JS. `Input`/`Textarea` are exported separately
+in case a future form needs a control without the full field wrapper.
+
+No Contact page exists yet — these are primitives only, built ahead of
+that page per the design-system phase's scope.
+
+## Animation philosophy
+
+Transitions are limited to color/background/border changes on hover and
+focus, at whatever duration the relevant Tailwind utility already defaults
+to (no custom duration tokens — that would be tokenizing something that
+doesn't need it). No transform/scale/opacity entrance animations, no
+scroll-triggered effects, no parallax. `prefers-reduced-motion: reduce` is
+respected globally in `global.css` and needs no per-component opt-in.
+
 ## The MDX component vocabulary (important — read before writing content)
 
 Architecture §8 flagged MDX's biggest risk: if every case study can invent
