@@ -4,7 +4,7 @@ import { cx } from "@lib/utils";
 interface Props {
   href?: string;
   variant?: "primary" | "secondary" | "ghost";
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   /** Only meaningful when rendered as a <button> (no href). Defaults
    * to "button" rather than the browser's implicit "submit" — a form
    * with more than one button should never submit by accident. Pass
@@ -15,6 +15,9 @@ interface Props {
    * linked file's own name; a string overrides the downloaded filename. */
   download?: boolean | string;
   target?: "_blank";
+  /** Native tooltip — most useful on a disabled button, where there's
+   * no other way to explain why it's inactive. */
+  title?: string;
   class?: string;
 }
 
@@ -26,6 +29,7 @@ const {
   disabled = false,
   download,
   target,
+  title,
   class: className,
 } = Astro.props;
 const Tag = href ? "a" : "button";
@@ -40,6 +44,9 @@ const variants = {
 const sizes = {
   sm: "px-3 py-1.5 text-xs",
   md: "px-4 py-2 text-sm",
+  // For the one or two most prominent CTAs on a page (e.g. a hero) —
+  // not intended as the default for in-content buttons.
+  lg: "px-6 py-3 text-base",
 };
 ---
 
@@ -50,6 +57,7 @@ const sizes = {
   download={href ? download : undefined}
   target={href ? target : undefined}
   rel={href && target === "_blank" ? "noopener" : undefined}
+  title={title}
   class={cx(base, variants[variant], sizes[size], className)}
 >
   <slot />
