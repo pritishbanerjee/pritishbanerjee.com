@@ -5,14 +5,25 @@ interface Props {
   image: ImageMetadata;
   alt: string;
   caption?: string;
+  /** Defaults true — per the confidentiality policy, every screenshot
+   * is assumed to have identifying details (domain, branding, nav,
+   * account/property names, user data) blurred or cropped before it
+   * ever reaches this component. The label makes that a stated,
+   * deliberate choice rather than something a reader has to guess at. */
+  redacted?: boolean;
 }
 
-const { image, alt, caption } = Astro.props;
+const { image, alt, caption, redacted = true } = Astro.props;
 ---
 
 <figure class="my-8">
-  <div class="overflow-hidden rounded border border-border shadow-sm">
+  <div class="relative overflow-hidden rounded border border-border shadow-sm">
     <Image src={image} alt={alt} loading="lazy" class="w-full" />
+    {redacted && (
+      <span class="eyebrow absolute right-2 top-2 rounded-sm bg-surface-raised/90 px-2 py-0.5 text-ink-muted">
+        Redacted
+      </span>
+    )}
   </div>
   {caption && (
     <figcaption class="mt-2 text-center text-xs text-ink-muted">{caption}</figcaption>
