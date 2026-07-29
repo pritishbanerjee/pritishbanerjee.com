@@ -6,9 +6,14 @@ conventions every future phase must follow, and what remains before the
 site is content-complete.
 
 This is not a portfolio or agency site. It is the executive brand site of
-one person, aimed at senior international SEO/growth leadership roles. See
-"Architecture reference" below for the full frozen design/IA document this
-implementation follows.
+one person, aimed at senior international SEO/growth leadership roles. The
+full frozen information architecture, content strategy and design system
+this implementation follows was agreed before any code was written; this
+README covers the engineering side of that agreement (what exists, how
+it's organized, and the conventions to keep it maintainable). Anyone
+picking this up without that background should treat this file as the
+source of truth for how the code is structured, and ask before deviating
+from a documented convention rather than assuming it was accidental.
 
 ## Status
 
@@ -206,6 +211,43 @@ not yet confirmed.
 - `feature/*` — one branch per unit of engineering work.
 - `content/*` — content-only additions (new case study, new insight),
   kept separate from code changes for easier review.
+
+## Contributing
+
+This repo currently has one contributor, but is set up so a second
+engineer could clone it and be productive immediately.
+
+**First-time setup:**
+
+```bash
+git clone <repo-url>
+cd executive-website
+npm install
+npm run dev
+```
+
+That's it — no `.env` file, no secrets, no external services required to
+run the site locally. (Secrets only come into play in CI, for the
+Hostinger deploy — see "Deployment" above.)
+
+**Before opening a PR:**
+
+```bash
+npm run build   # runs `astro check` then `astro build` — must be clean
+```
+
+`npm run build` is the same command CI effectively exercises; if it's
+clean locally, the PR should be too.
+
+**Commit style:** this repo's history is organized as one logical unit of
+work per commit (e.g. "Build MDX component vocabulary", not "wip" /
+"fixes" / "more changes"), with a body explaining *why* a decision was
+made where it isn't obvious from the diff. Keep following that pattern —
+it's what makes `git log` and `git blame` useful two years from now.
+
+**Branching:** cut a `feature/*` branch for engineering work or `content/*`
+for a new case study/insight, open a PR into `dev`, and let `main` only
+ever receive merges that are ready to deploy.
 
 ## What's explicitly NOT in Phase 0
 
