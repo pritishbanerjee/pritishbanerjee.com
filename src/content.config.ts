@@ -58,10 +58,20 @@ const caseStudies = defineCollection({
       duration: z.string(),
       tags: z.array(z.string()).default([]),
       tools: z.array(z.string()).default([]),
-      metrics: z.array(metric).default([]),
+      // A case study with zero quantified results isn't a case study —
+      // it's an anecdote. Every entry must lead with at least one real,
+      // resume-traceable metric (min(1), not .default([])).
+      metrics: z.array(metric).min(1),
       screenshots: z.array(screenshot).default([]),
       relatedInsights: z.array(z.string()).default([]),
       relatedCaseStudies: z.array(z.string()).default([]),
+      // True when the client/company name is withheld under NDA or by
+      // discretion (matches the resume's own convention of naming some
+      // engagements and anonymizing others, e.g. "an eCommerce client").
+      // Drives a small "Client details withheld under NDA" note in
+      // CaseStudyLayout — an explicit reason reads as more credible to a
+      // recruiter than an unexplained industry-only label.
+      confidential: z.boolean().default(false),
       ogImage: image().optional(),
       publishDate: z.date(),
       updatedDate: z.date().optional(),
