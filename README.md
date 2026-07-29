@@ -199,15 +199,23 @@ technical detail" drift by construction (architecture §7/§13), rather than
 relying on a writing guideline alone.
 
 The MDX body itself (the narrative sections between Results and Tools
-Used) should use this heading order by convention:
+Used) should use this heading order by convention — the consulting-style
+flow required by the confidentiality/writing-style policy below:
 
 ```
-## Business Challenge
-## Technical Diagnosis
-## Strategy
+## Business Problem
+## Diagnosis
+## Technical Investigation
+## Decision Process
 ## Implementation
+## Measured Outcome
 ## Lessons Learned
 ```
+
+"Measured Outcome" is prose context/interpretation for the numbers
+already shown in the frontmatter-rendered Results section above the
+body — it should add color (why the number matters, what it unlocked),
+not just repeat the figures.
 
 This isn't parsed/enforced by code — there is one author, so a documented
 convention is the appropriate amount of engineering here. If a second
@@ -221,9 +229,10 @@ real, resume-traceable metric** — `metrics` is schema-enforced to
 `min(1)`, not an empty-array default. A "case study" with zero quantified
 results is an anecdote; the schema now makes that unpublishable rather
 than relying on editorial discipline. The MDX body must cover Business
-Challenge, Technical Diagnosis, Strategy and Implementation — Lessons
-Learned is recommended but can fold into Strategy if there isn't a
-distinct reflective point.
+Problem, Diagnosis, Technical Investigation and Implementation —
+Decision Process, Measured Outcome and Lessons Learned are recommended
+but can fold into a neighboring section if there isn't a distinct point
+to make there.
 
 Screenshots, Before/After, Timeline, pull quotes and Video are all
 optional — use them where the specific engagement calls for them, not as
@@ -236,12 +245,17 @@ study beats a long one that pads out every optional slot.
   framing) with a required, real `alt` — no decorative filler text.
 - 3-5 screenshots per case study is the target range; more than that
   usually means the narrative needs editing, not more evidence.
-- **Confidentiality**: if a client hasn't consented to be named or shown,
-  do not screenshot their live site or branded dashboard. Prefer
-  anonymized analytics views (crop out account/property names) or skip
-  the screenshot and rely on the Before/After and metrics sections
-  instead — a case study can be fully credible with zero screenshots if
-  the metrics and narrative are specific enough.
+- `redacted` defaults to `true` on every screenshot (schema-enforced) —
+  ScreenshotFrame shows a small "Redacted" label. Blur or crop domain
+  names, property/account names, navigation, company branding and any
+  user information before the image ever becomes a file in this repo;
+  set `redacted: false` only for a screenshot that's genuinely generic
+  (e.g. an unbranded, unlabeled chart with no identifying axis/legend
+  text).
+- **The written analysis must stand on its own without the screenshot.**
+  A case study should be fully credible with zero screenshots if the
+  metrics and narrative are specific enough — never let a screenshot
+  carry information the prose doesn't also state.
 
 ### Before/After
 
@@ -286,36 +300,57 @@ smaller/muted as the attribution:
 
 Use a pull quote for a stakeholder's own words captured during the
 engagement (distinct from a full `Testimonials` collection entry, which
-is a standalone endorsement). Attribute by name/title when the client is
-named; otherwise use the same industry-level anonymization as the rest
-of the case study.
+is a standalone endorsement). Per the confidentiality policy, attribute
+by role only, never by employee name, on any `confidential: true` entry
+— e.g. "— VP of Marketing, national moving company", not a real name.
 
 ### Technical implementation notes
 
-Nest these under `## Implementation` as an `### Technical Implementation
-Notes` subsection (not a new component) — fenced code blocks for actual
-config/schema/redirect-rule snippets (already styled by `.content-body
-pre`/`code`), and the existing `Callout` (`variant="note"`) for a
-technical aside that needs to stand out from surrounding prose. This
-keeps a Head-of-SEO-level technical audience able to verify the work
-without turning the case study into a full engineering postmortem.
+Nest these under `## Implementation` as an `### Technical Investigation`
+or `### Technical Implementation Notes` subsection (not a new component)
+— fenced code blocks for genuinely generic config/schema patterns
+(already styled by `.content-body pre`/`code`), and the existing
+`Callout` (`variant="note"`) for a technical aside that needs to stand
+out from surrounding prose. Never paste a real redirect rule, schema
+block or config snippet verbatim if it contains an actual domain,
+internal URL, or campaign/property name — generalize it (`example.com`,
+a placeholder path) so the technical substance is verifiable without
+the source being identifiable. This keeps a Head-of-SEO-level technical
+audience able to verify the work without turning the case study into a
+confidentiality risk.
 
-### Confidentiality / anonymization
+### Confidentiality policy (standing rule — applies to every case study)
 
-Follow the resume's own precedent: name a client only when already named
-publicly and without objection (e.g. "CA NY Movers"), otherwise use an
-industry-level descriptor ("an eCommerce client", "a long-distance moving
-client") exactly as the resume itself does — don't invent a pseudonym
-that reads as fabricated. Set `confidential: true` in frontmatter for any
-anonymized entry; `CaseStudyLayout` renders a "Client details withheld
-under NDA" badge automatically. Naming the constraint explicitly reads as
-more credible than silent vagueness.
+**Default assumption: every engagement is confidential unless explicitly
+told otherwise.** `confidential` defaults to `true` in the schema; set it
+to `false` only for a specific entry with confirmed, explicit permission
+to name the client.
+
+Never expose, in text or in a screenshot: client/company name, company
+logo, domain name, analytics account IDs, Search Console properties, GA4
+property IDs, employee names, internal URLs, campaign names, or search
+queries specific enough to identify the client. `CaseStudyLayout` renders
+a "Client identity withheld for confidentiality" badge automatically when
+`confidential: true`.
+
+Describe the client with a truthful, factual business descriptor instead
+of a name — never invent an industry that isn't real. Examples: national
+moving company, enterprise SaaS platform, multi-location healthcare
+provider, international eCommerce retailer, B2B technology company,
+professional services firm, manufacturing business, legal services
+company, financial services organisation.
+
+The metric is the proof; the client identity is not. A case study must
+be equally compelling with every identifying detail removed — if a draft
+only works because the reader recognizes the client, the writing needs
+more analytical depth, not less redaction.
 
 ### SEO
 
-- Title pattern: lead with the outcome, not just the client/role — e.g.
-  "82% Organic Traffic Recovery After a Google Penalty" outperforms "CA NY
-  Movers Case Study" for both search snippet appeal and GEO extractability.
+- Title pattern: lead with the outcome, never the client — e.g. "82%
+  Organic Traffic Recovery After a Google Algorithm Penalty" rather than
+  any client- or domain-referencing title. This is also what the
+  confidentiality policy requires, not just an SEO preference.
 - `executiveSummary` doubles as the meta description (`CaseStudyLayout`
   passes it straight to `BaseLayout`'s `description` prop) — write it as a
   standalone, quotable summary, not a teaser that only makes sense after
