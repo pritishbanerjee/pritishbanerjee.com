@@ -14,6 +14,15 @@ import { SITE } from "@data/site";
  * Figures used: 17 years in organic search, 14 client accounts
  * directed, teams of up to 15, 82% of lost organic traffic recovered
  * after a Google penalty (CA NY Movers).
+ *
+ * Refinement pass (visual polish, no content invented): reduced the
+ * portrait column's share of the grid, enlarged the headline via a
+ * utility override on top of the shared .h1 class (Tailwind's
+ * utilities layer outranks @layer components, so this doesn't fork
+ * .h1 for every other page that uses it — see global.css), redesigned
+ * the relocation line as a bordered-accent banner matching Callout's
+ * existing visual language, and disabled the Case Studies CTA (that
+ * page doesn't exist yet) instead of linking to a dead route.
  */
 const stats = [
   { value: "17", label: "Years in organic search" },
@@ -24,74 +33,87 @@ const stats = [
 ---
 
 <section class="hero-grid-bg border-b border-border">
-  <Container class="grid gap-12 py-20 md:grid-cols-[1.1fr_0.9fr] md:items-center md:py-28">
+  <Container class="grid gap-12 py-24 md:grid-cols-[1.4fr_1fr] md:items-center md:py-32 lg:gap-20">
     <div>
-      <p class="eyebrow">{SITE.jobTitleShort} · Organic Growth Leader</p>
+      <p class="eyebrow">
+        {SITE.jobTitleShort} · Organic Growth &amp; AI Search Leader
+      </p>
 
-      <h1 class="h1 mt-4">
+      <h1 class="h1 mt-5 md:text-5xl lg:text-6xl lg:leading-[1.1]">
         Turning organic search into pipeline and revenue — not just rankings.
       </h1>
 
-      <p class="mt-6 max-w-prose text-ink-muted">
+      <p class="mt-7 max-w-prose leading-relaxed text-ink">
         17 years leading organic search programs, from crawl architecture and
         site migrations to entity-led optimization for AI Overviews and LLM
         visibility. I've directed SEO delivery across 14 client accounts, led
         teams of up to 15, and recovered sites from Google penalties for
         clients across North America and Asia-Pacific. I set strategy and
-        standards while staying hands-on
-        with the technical work.
+        standards while staying hands-on with the technical work.
       </p>
 
-      <p class="mt-4 inline-flex max-w-prose items-start gap-2 rounded border border-border bg-surface-raised px-4 py-3 text-sm text-ink-muted">
+      <div class="mt-6 flex items-start gap-3 rounded border-l-2 border-accent bg-surface-raised px-5 py-4">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           stroke-width="1.75"
-          class="mt-0.5 h-4 w-4 shrink-0 text-ink-muted"
+          class="mt-0.5 h-5 w-5 shrink-0 text-accent"
           aria-hidden="true"
         >
           <path d="M12 21s-7-5.686-7-11a7 7 0 0 1 14 0c0 5.314-7 11-7 11Z" />
           <circle cx="12" cy="10" r="2.5" />
         </svg>
-        <span>
-          Based in Kolkata, India — internationally mobile and
-          relocation-ready for senior search leadership roles across
-          Asia-Pacific, Europe and North America.
-        </span>
-      </p>
+        <p class="text-sm">
+          <span class="font-semibold text-ink">Open to relocation.</span>{" "}
+          <span class="text-ink-muted">
+            Based in Kolkata, India — available for senior search leadership
+            roles across Asia-Pacific, Europe and North America.
+          </span>
+        </p>
+      </div>
 
-      <div class="mt-8 flex flex-wrap items-center gap-3">
+      <div class="mt-9 flex flex-wrap items-center gap-4">
         <Button
           href="/resume/Pritish-Banerjee-Resume.pdf"
           download
           variant="primary"
+          size="lg"
+          class="shadow-sm"
         >
           Download Résumé
         </Button>
-        <Button href="/case-studies" variant="secondary">
-          View Case Studies
+        <Button
+          variant="secondary"
+          size="lg"
+          disabled
+          title="Case Studies is coming soon"
+        >
+          Case Studies — Coming Soon
         </Button>
       </div>
 
-      <dl class="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
+      <dl class="hero-stats mt-14 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-border pt-8 sm:grid-cols-4">
         {stats.map((stat) => (
           <div>
             <dt class="sr-only">{stat.label}</dt>
-            <dd class="font-metric text-2xl text-ink">{stat.value}</dd>
-            <p class="mt-1 text-xs text-ink-muted">{stat.label}</p>
+            <dd class="font-metric text-3xl text-ink">{stat.value}</dd>
+            <p class="eyebrow mt-1.5">{stat.label}</p>
           </div>
         ))}
       </dl>
     </div>
 
-    <div class="mx-auto w-full max-w-xs md:max-w-none">
+    <div class="mx-auto w-full max-w-[21.5rem]">
       <!--
         TODO: replace with a real professional portrait. Placeholder
         only — per architecture, no stock photography ships here
         permanently; this exists so the layout is proven before the
-        real asset arrives.
+        real asset arrives. Capped at 21.5rem (344px) — roughly a
+        20-25% reduction from the previous unconstrained width
+        (~439px at this container size), per review feedback that the
+        portrait was competing with the headline for attention.
       -->
       <div class="flex aspect-[4/5] items-center justify-center rounded border border-border bg-surface-raised">
         <svg
@@ -100,7 +122,7 @@ const stats = [
           fill="none"
           stroke="currentColor"
           stroke-width="1"
-          class="h-20 w-20 text-ink-muted"
+          class="h-14 w-14 text-ink-muted"
           aria-hidden="true"
         >
           <circle cx="12" cy="8" r="4" />
@@ -129,5 +151,16 @@ const stats = [
        cutting off sharply at the border. */
     -webkit-mask-image: linear-gradient(to bottom, black, transparent 90%);
     mask-image: linear-gradient(to bottom, black, transparent 90%);
+  }
+
+  /* Thin dividers between stats on wider rows, echoing Stripe/Linear
+     stat-bar treatments without adding a new component. These are
+     Hero's own elements (not slotted content), so — unlike Timeline's
+     :global() case — the scoping attribute reaches them directly. */
+  @media (min-width: 640px) {
+    .hero-stats > div:not(:nth-child(4n + 1)) {
+      border-left: 1px solid var(--color-border);
+      padding-left: 1.5rem;
+    }
   }
 </style>
