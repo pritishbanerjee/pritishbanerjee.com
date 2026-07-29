@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import Container from "@components/layout/Container.astro";
 import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
 import JsonLd from "@components/seo/JsonLd.astro";
 import Tag from "@components/ui/Tag.astro";
@@ -60,76 +61,78 @@ const caseStudySchema = buildArticleSchema(
 
 <BaseLayout title={title} description={executiveSummary}>
   <JsonLd schema={caseStudySchema} />
-  <article class="mx-auto max-w-prose px-6 py-16">
-    <Breadcrumbs items={breadcrumbItems} />
+  <Container width="prose" class="py-16">
+    <article>
+      <Breadcrumbs items={breadcrumbItems} />
 
-    <h1 class="text-3xl font-semibold tracking-tight text-ink">{title}</h1>
+      <h1 class="h1">{title}</h1>
 
-    <dl class="mt-4 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
-      <div>
-        <dt class="text-xs uppercase tracking-wide text-ink-muted">Industry</dt>
-        <dd class="mt-1 text-ink">{industry}</dd>
-      </div>
-      <div>
-        <dt class="text-xs uppercase tracking-wide text-ink-muted">Role</dt>
-        <dd class="mt-1 text-ink">{role}</dd>
-      </div>
-      <div>
-        <dt class="text-xs uppercase tracking-wide text-ink-muted">Duration</dt>
-        <dd class="mt-1 text-ink">{duration}</dd>
-      </div>
-      <div>
-        <dt class="text-xs uppercase tracking-wide text-ink-muted">Published</dt>
-        <dd class="mt-1 text-ink">{formatDate(publishDate)}</dd>
-      </div>
-    </dl>
-
-    <!--
-      Fixed section order (architecture §7 + §13): Executive Summary,
-      then structured Results metrics, both rendered here from
-      frontmatter — regardless of how the MDX body underneath is
-      authored. This removes the possibility of section-order drift by
-      construction rather than relying on writing discipline alone.
-    -->
-    <section aria-label="Executive summary" class="mt-8 rounded border border-border bg-surface-raised p-6">
-      <h2 class="text-sm font-semibold text-ink">Executive Summary</h2>
-      <p class="mt-3 text-sm text-ink-muted">{executiveSummary}</p>
-    </section>
-
-    {metrics.length > 0 && (
-      <section aria-label="Results" class="mt-8">
-        <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-muted">Results</h2>
-        <div class="mt-3 grid gap-4 sm:grid-cols-3">
-          {metrics.map((metric) => <MetricCard {...metric} />)}
+      <dl class="mt-4 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
+        <div>
+          <dt class="eyebrow">Industry</dt>
+          <dd class="mt-1 text-ink">{industry}</dd>
         </div>
-      </section>
-    )}
-
-    <!--
-      MDX body: authored in this fixed heading order (see README
-      "Content Authoring Guide"):
-      Business Challenge -> Technical Diagnosis -> Strategy ->
-      Implementation -> Lessons Learned
-    -->
-    <div class="content-body mt-10">
-      <slot />
-    </div>
-
-    {tools.length > 0 && (
-      <section aria-label="Tools used" class="mt-10">
-        <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-muted">Tools Used</h2>
-        <div class="mt-3 flex flex-wrap gap-2">
-          {tools.map((tool) => <Tag label={tool} />)}
+        <div>
+          <dt class="eyebrow">Role</dt>
+          <dd class="mt-1 text-ink">{role}</dd>
         </div>
+        <div>
+          <dt class="eyebrow">Duration</dt>
+          <dd class="mt-1 text-ink">{duration}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Published</dt>
+          <dd class="mt-1 text-ink">{formatDate(publishDate)}</dd>
+        </div>
+      </dl>
+
+      <!--
+        Fixed section order (architecture §7 + §13): Executive Summary,
+        then structured Results metrics, both rendered here from
+        frontmatter — regardless of how the MDX body underneath is
+        authored. This removes the possibility of section-order drift by
+        construction rather than relying on writing discipline alone.
+      -->
+      <section aria-label="Executive summary" class="mt-8 rounded border border-border bg-surface-raised p-6">
+        <h2 class="section-heading">Executive Summary</h2>
+        <p class="mt-3 text-sm text-ink-muted">{executiveSummary}</p>
       </section>
-    )}
 
-    {tags.length > 0 && (
-      <div class="mt-6 flex flex-wrap gap-2">
-        {tags.map((tag) => <Tag label={tag} />)}
+      {metrics.length > 0 && (
+        <section aria-label="Results" class="mt-8">
+          <h2 class="eyebrow">Results</h2>
+          <div class="mt-3 grid gap-4 sm:grid-cols-3">
+            {metrics.map((metric) => <MetricCard {...metric} />)}
+          </div>
+        </section>
+      )}
+
+      <!--
+        MDX body: authored in this fixed heading order (see README
+        "Content Authoring Guide"):
+        Business Challenge -> Technical Diagnosis -> Strategy ->
+        Implementation -> Lessons Learned
+      -->
+      <div class="content-body mt-10">
+        <slot />
       </div>
-    )}
 
-    <ContinueExploring items={continueExploring} />
-  </article>
+      {tools.length > 0 && (
+        <section aria-label="Tools used" class="mt-10">
+          <h2 class="eyebrow">Tools Used</h2>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {tools.map((tool) => <Tag label={tool} />)}
+          </div>
+        </section>
+      )}
+
+      {tags.length > 0 && (
+        <div class="mt-6 flex flex-wrap gap-2">
+          {tags.map((tag) => <Tag label={tag} />)}
+        </div>
+      )}
+
+      <ContinueExploring items={continueExploring} />
+    </article>
+  </Container>
 </BaseLayout>

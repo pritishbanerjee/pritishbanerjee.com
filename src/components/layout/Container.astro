@@ -1,0 +1,29 @@
+---
+import { cx } from "@lib/utils";
+
+interface Props {
+  /**
+   * "shell" (default) — the standard page-level width used by Header,
+   * Footer and section content.
+   * "prose" — narrower reading width for long-form MDX body text.
+   */
+  width?: "shell" | "prose";
+  class?: string;
+}
+
+const { width = "shell", class: className } = Astro.props;
+
+// Single source for the page-level max-width + horizontal padding.
+// Before this component existed, Header, Footer and the placeholder
+// page each repeated `mx-auto max-w-5xl px-6` independently — any
+// future width change meant editing three (and growing) files instead
+// of one.
+const widths = {
+  shell: "max-w-shell",
+  prose: "max-w-prose",
+};
+---
+
+<div class={cx("mx-auto px-6", widths[width], className)}>
+  <slot />
+</div>
