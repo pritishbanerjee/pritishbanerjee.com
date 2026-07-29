@@ -213,6 +213,128 @@ This isn't parsed/enforced by code — there is one author, so a documented
 convention is the appropriate amount of engineering here. If a second
 author ever joins, revisit whether this needs enforcing in code.
 
+### Required vs. optional
+
+A case study must have, at minimum: `title`, `executiveSummary` (≤400
+chars), `industry`, `role`, `duration`, `publishDate`, and **at least one
+real, resume-traceable metric** — `metrics` is schema-enforced to
+`min(1)`, not an empty-array default. A "case study" with zero quantified
+results is an anecdote; the schema now makes that unpublishable rather
+than relying on editorial discipline. The MDX body must cover Business
+Challenge, Technical Diagnosis, Strategy and Implementation — Lessons
+Learned is recommended but can fold into Strategy if there isn't a
+distinct reflective point.
+
+Screenshots, Before/After, Timeline, pull quotes and Video are all
+optional — use them where the specific engagement calls for them, not as
+a checklist every case study must complete. A tight, high-signal case
+study beats a long one that pads out every optional slot.
+
+### Screenshot strategy
+
+- Every screenshot goes through `ScreenshotFrame` (consistent browser-chrome
+  framing) with a required, real `alt` — no decorative filler text.
+- 3-5 screenshots per case study is the target range; more than that
+  usually means the narrative needs editing, not more evidence.
+- **Confidentiality**: if a client hasn't consented to be named or shown,
+  do not screenshot their live site or branded dashboard. Prefer
+  anonymized analytics views (crop out account/property names) or skip
+  the screenshot and rely on the Before/After and metrics sections
+  instead — a case study can be fully credible with zero screenshots if
+  the metrics and narrative are specific enough.
+
+### Before/After
+
+`BeforeAfter` takes slotted content, not just images — use it for a
+literal image comparison when screenshots are permitted, or for a plain
+text before/after description (e.g. "Before: 40% of category pages
+returned 404 after the platform migration" / "After: 0 broken category
+URLs, full redirect coverage") when they aren't. Use it once per case
+study, for the single clearest before/after moment — not for every metric
+(that's what the Results section and `MetricCard` are for).
+
+### Timeline
+
+Use `Timeline` for engagements with a real multi-week/month arc worth
+walking through (a penalty recovery, a migration) — not for every case
+study. Keep entries to 4-6 milestones, dated relative to engagement start
+("Week 2", "Month 3") rather than absolute calendar dates unless the
+dates are already public, so timing doesn't become an inadvertent
+confidentiality leak.
+
+### Metrics
+
+The Results section (rendered from frontmatter `metrics`) should carry
+the 2-4 headline numbers a recruiter would repeat to someone else.
+Secondary/supporting metrics can appear inline in the Implementation
+section via additional `MetricCard` usage — don't stuff every metric into
+Results just because the slot exists.
+
+### Pull quotes
+
+Not a seventh MDX component — a native MDX blockquote, styled by
+`.content-body blockquote` in `global.css`. Convention: the quote as the
+first line, then an attribution line starting with an em dash as the last
+line of the same blockquote — the last paragraph is automatically styled
+smaller/muted as the attribution:
+
+```
+> Rankings held through the entire migration — we didn't lose a single
+> day of organic traffic.
+> — Client stakeholder, eCommerce client
+```
+
+Use a pull quote for a stakeholder's own words captured during the
+engagement (distinct from a full `Testimonials` collection entry, which
+is a standalone endorsement). Attribute by name/title when the client is
+named; otherwise use the same industry-level anonymization as the rest
+of the case study.
+
+### Technical implementation notes
+
+Nest these under `## Implementation` as an `### Technical Implementation
+Notes` subsection (not a new component) — fenced code blocks for actual
+config/schema/redirect-rule snippets (already styled by `.content-body
+pre`/`code`), and the existing `Callout` (`variant="note"`) for a
+technical aside that needs to stand out from surrounding prose. This
+keeps a Head-of-SEO-level technical audience able to verify the work
+without turning the case study into a full engineering postmortem.
+
+### Confidentiality / anonymization
+
+Follow the resume's own precedent: name a client only when already named
+publicly and without objection (e.g. "CA NY Movers"), otherwise use an
+industry-level descriptor ("an eCommerce client", "a long-distance moving
+client") exactly as the resume itself does — don't invent a pseudonym
+that reads as fabricated. Set `confidential: true` in frontmatter for any
+anonymized entry; `CaseStudyLayout` renders a "Client details withheld
+under NDA" badge automatically. Naming the constraint explicitly reads as
+more credible than silent vagueness.
+
+### SEO
+
+- Title pattern: lead with the outcome, not just the client/role — e.g.
+  "82% Organic Traffic Recovery After a Google Penalty" outperforms "CA NY
+  Movers Case Study" for both search snippet appeal and GEO extractability.
+- `executiveSummary` doubles as the meta description (`CaseStudyLayout`
+  passes it straight to `BaseLayout`'s `description` prop) — write it as a
+  standalone, quotable summary, not a teaser that only makes sense after
+  reading the rest.
+- Schema: modeled as `Article` with `additionalType: "Report"` (see
+  `buildArticleSchema` — schema.org has no native `CaseStudy` type).
+- Case studies are included in `llms.txt` and the sitemap automatically —
+  nothing to do per-entry.
+
+### Internal linking
+
+`relatedCaseStudies` / `relatedInsights` frontmatter (arrays of slugs) are
+the manual, curated links — author these once related content exists.
+Where they're empty, `[slug].astro` falls back automatically to
+`rankByTagOverlap` (tag-overlap ranking) so every case study still gets
+cross-links before manual curation catches up. Every case study links
+back to `/case-studies` via its breadcrumb and forward via the one
+`ContinueExploring` module — no second related-content pattern.
+
 ## "Continue Exploring" — the one relate-content pattern
 
 Architecture §11 replaced "Related Posts" / "Related Content" everywhere
