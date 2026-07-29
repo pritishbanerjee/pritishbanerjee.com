@@ -1,0 +1,36 @@
+---
+import { cx } from "@lib/utils";
+
+interface Props {
+  id: string;
+  name: string;
+  rows?: number;
+  placeholder?: string;
+  required?: boolean;
+  invalid?: boolean;
+  ariaDescribedBy?: string;
+  class?: string;
+}
+
+const {
+  id,
+  name,
+  rows = 5,
+  placeholder,
+  required = false,
+  invalid = false,
+  ariaDescribedBy,
+  class: className,
+} = Astro.props;
+---
+
+<textarea
+  id={id}
+  name={name}
+  rows={rows}
+  placeholder={placeholder}
+  required={required}
+  aria-invalid={invalid ? "true" : undefined}
+  aria-describedby={ariaDescribedBy}
+  class={cx("form-control resize-y", invalid && "border-error", className)}
+/>

@@ -1,0 +1,36 @@
+---
+import { cx } from "@lib/utils";
+
+interface Props {
+  id: string;
+  name: string;
+  type?: "text" | "email" | "tel" | "url";
+  placeholder?: string;
+  required?: boolean;
+  invalid?: boolean;
+  ariaDescribedBy?: string;
+  class?: string;
+}
+
+const {
+  id,
+  name,
+  type = "text",
+  placeholder,
+  required = false,
+  invalid = false,
+  ariaDescribedBy,
+  class: className,
+} = Astro.props;
+---
+
+<input
+  id={id}
+  name={name}
+  type={type}
+  placeholder={placeholder}
+  required={required}
+  aria-invalid={invalid ? "true" : undefined}
+  aria-describedby={ariaDescribedBy}
+  class={cx("form-control", invalid && "border-error", className)}
+/>
