@@ -11,6 +11,10 @@ interface Props {
    * "submit" explicitly for the one button that should. */
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
+  /** Only meaningful with href — e.g. a résumé PDF. True uses the
+   * linked file's own name; a string overrides the downloaded filename. */
+  download?: boolean | string;
+  target?: "_blank";
   class?: string;
 }
 
@@ -20,6 +24,8 @@ const {
   size = "md",
   type = "button",
   disabled = false,
+  download,
+  target,
   class: className,
 } = Astro.props;
 const Tag = href ? "a" : "button";
@@ -41,6 +47,9 @@ const sizes = {
   href={href}
   type={href ? undefined : type}
   disabled={href ? undefined : disabled}
+  download={href ? download : undefined}
+  target={href ? target : undefined}
+  rel={href && target === "_blank" ? "noopener" : undefined}
   class={cx(base, variants[variant], sizes[size], className)}
 >
   <slot />
