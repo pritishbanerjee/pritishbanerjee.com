@@ -1,0 +1,18 @@
+---
+import { cx } from "@lib/utils";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span
+  class={cx(
+    "inline-flex items-center rounded-sm border border-border px-2 py-0.5 text-xs text-ink-muted",
+    className
+  )}
+>
+  <slot />
+</span>
