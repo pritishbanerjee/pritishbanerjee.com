@@ -1,0 +1,35 @@
+---
+import Card from "@components/ui/Card.astro";
+
+export type ContinueExploringItem = {
+  title: string;
+  href: string;
+  kind: "Case Study" | "Insight";
+};
+
+interface Props {
+  items: ContinueExploringItem[];
+}
+
+// The single, global "Continue Exploring" module (architecture §11) —
+// used at the bottom of every case study, insight, and (later)
+// resource page. There is exactly one related-content component and
+// one label site-wide; do not introduce "Related Posts" elsewhere.
+const { items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="mt-16 border-t border-border pt-10">
+      <h2 class="text-lg font-semibold text-ink">Continue Exploring</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        {items.map((item) => (
+          <Card href={item.href}>
+            <p class="text-xs uppercase tracking-wide text-ink-muted">{item.kind}</p>
+            <p class="mt-2 text-sm font-medium text-ink">{item.title}</p>
+          </Card>
+        ))}
+      </div>
+    </section>
+  )
+}

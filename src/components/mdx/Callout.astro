@@ -1,0 +1,15 @@
+---
+interface Props {
+  variant?: "note" | "warning";
+}
+
+const { variant = "note" } = Astro.props;
+const styles = {
+  note: "border-border bg-surface-raised",
+  warning: "border-accent bg-surface-raised",
+};
+---
+
+<div class={`rounded border-l-2 p-4 text-sm ${styles[variant]}`}>
+  <slot />
+</div>
