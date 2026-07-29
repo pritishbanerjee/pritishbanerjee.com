@@ -143,6 +143,24 @@
     }
   }
 
+  /* Homepage/page-level section title — one step below .h1. Introduced
+     for Core Technical Expertise but deliberately shared: every
+     subsequent homepage section (Case Studies, Testimonials, etc.)
+     needs this same "heading introducing a page section" treatment,
+     so it belongs here rather than forked per-component. */
+  .h2 {
+    font-size: 1.5rem; /* text-2xl */
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    line-height: 1.25;
+  }
+  @media (min-width: 640px) {
+    .h2 {
+      font-size: 1.875rem; /* sm:text-3xl */
+    }
+  }
+
   /* Mid-weight subsection heading — "Key takeaways", "Continue
      Exploring", "Executive Summary". One treatment, not three. */
   .section-heading {
