@@ -1,0 +1,36 @@
+---
+/**
+ * TEMPORARY Phase 0 scaffold placeholder.
+ *
+ * This is NOT the designed homepage from architecture §6 (Hero ->
+ * Executive Value Proposition -> Career Metrics -> Featured Case
+ * Studies -> Core Technical Expertise -> Interactive Resume Preview
+ * -> Testimonials -> Latest Insights -> Contact). Building that
+ * requires real content (case studies, insights, career metrics) that
+ * doesn't exist yet — it is explicitly out of scope for Phase 0
+ * ("DO NOT BUILD: Homepage").
+ *
+ * This page exists only so the project has one working route to
+ * prove the build/deploy pipeline end-to-end. Replace entirely in
+ * Phase 2.
+ */
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE } from "@data/site";
+---
+
+<BaseLayout title="Home" includePersonSchema>
+  <div class="mx-auto flex max-w-5xl flex-col items-start px-6 py-24">
+    <p class="font-mono text-xs uppercase tracking-wide text-ink-muted">
+      Phase 0 — Foundation scaffold
+    </p>
+    <h1 class="mt-4 text-3xl font-semibold tracking-tight text-ink">
+      {SITE.name} — site under construction
+    </h1>
+    <p class="mt-4 max-w-prose text-ink-muted">
+      This route is a build-verification placeholder only. The
+      recruiter-facing homepage, About, Interactive Resume, Case
+      Studies, Insights, Testimonials and Contact pages are built in
+      later implementation phases per the frozen architecture.
+    </p>
+  </div>
+</BaseLayout>
