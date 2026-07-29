@@ -1,6 +1,20 @@
 ---
-// Deliberate — a single visual separator style used everywhere a rule
-// is needed, so spacing/weight never drifts between pages.
+// A single visual separator style used everywhere a rule is needed,
+// so spacing/weight never drifts between pages. Horizontal by default;
+// vertical is for inline separators (e.g. between meta items in a
+// byline) where a plain border-left reads cleaner than a middot.
+interface Props {
+  orientation?: "horizontal" | "vertical";
+  class?: string;
+}
+
+const { orientation = "horizontal", class: className } = Astro.props;
 ---
 
-<hr class="border-border" />
+{
+  orientation === "vertical" ? (
+    <span aria-hidden="true" class={`inline-block h-4 w-px bg-border align-middle ${className ?? ""}`} />
+  ) : (
+    <hr class={`border-border ${className ?? ""}`} />
+  )
+}

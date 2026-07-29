@@ -3,17 +3,25 @@ import { cx } from "@lib/utils";
 
 interface Props {
   href?: string;
+  /** p-4 for dense grids (e.g. alongside MetricCard), p-6 (default)
+   * for standalone cards. */
+  padding?: "sm" | "md";
   class?: string;
 }
 
-const { href, class: className } = Astro.props;
+const { href, padding = "md", class: className } = Astro.props;
 const Tag = href ? "a" : "div";
+const paddings = {
+  sm: "p-4",
+  md: "p-6",
+};
 ---
 
 <Tag
   href={href}
   class={cx(
-    "block rounded border border-border bg-surface p-6 transition-colors",
+    "block rounded border border-border bg-surface transition-colors",
+    paddings[padding],
     href && "hover:border-ink",
     className
   )}

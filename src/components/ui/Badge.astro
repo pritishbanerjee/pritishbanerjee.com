@@ -1,4 +1,8 @@
 ---
+// Badge: a neutral, bordered status pill (e.g. "Verified", "Featured").
+// Not interactive and carries no hover state — for a clickable keyword
+// chip, use <Tag /> instead. Keeping these visually and semantically
+// distinct rather than merging them into one overloaded component.
 import { cx } from "@lib/utils";
 
 interface Props {

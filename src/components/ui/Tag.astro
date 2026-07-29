@@ -1,16 +1,27 @@
 ---
+// Tag: a filled, mono-font keyword chip (topics, tools). Optionally a
+// link (e.g. a future tag archive page). See Badge for the non-
+// interactive status-pill equivalent — the two are intentionally
+// separate components, not variants of one.
+import { cx } from "@lib/utils";
+
 interface Props {
   label: string;
   href?: string;
+  class?: string;
 }
 
-const { label, href } = Astro.props;
+const { label, href, class: className } = Astro.props;
 const Tag = href ? "a" : "span";
 ---
 
 <Tag
   href={href}
-  class="inline-flex items-center rounded-sm bg-surface-raised px-2 py-0.5 font-mono text-xs text-ink-muted hover:text-ink"
+  class={cx(
+    "inline-flex items-center rounded-sm bg-surface-raised px-2 py-0.5 font-mono text-xs text-ink-muted transition-colors",
+    href && "hover:text-ink",
+    className
+  )}
 >
   {label}
 </Tag>
