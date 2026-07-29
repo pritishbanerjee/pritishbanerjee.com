@@ -1,0 +1,89 @@
+---
+import { getCollection, render } from "astro:content";
+import CaseStudyLayout from "@layouts/CaseStudyLayout.astro";
+import type { ContinueExploringItem } from "@components/mdx/ContinueExploring.astro";
+import { rankByTagOverlap } from "@lib/related-content";
+
+// Draft entries never get a static path — this is what actually keeps
+// a draft case study unpublished, not just a visual "draft" label.
+export async function getStaticPaths() {
+  const entries = await getCollection("case-studies", ({ data }) => !data.draft);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+/**
+ * Continue Exploring: manual `relatedCaseStudies`/`relatedInsights`
+ * frontmatter wins when authored; falls back to the tag-overlap
+ * heuristic (src/lib/related-content.ts) so every case study gets
+ * cross-links even before curation happens. Capped at 3 to match
+ * ContinueExploring's fixed 3-column grid.
+ */
+const [allCaseStudies, allInsights] = await Promise.all([
+  getCollection("case-studies", ({ data }) => !data.draft),
+  getCollection("insights", ({ data }) => !data.draft),
+]);
+
+const manualCaseStudyLinks = entry.data.relatedCaseStudies
+  .map((slug) => allCaseStudies.find((c) => c.id === slug))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+const manualInsightLinks = entry.data.relatedInsights
+  .map((slug) => allInsights.find((i) => i.id === slug))
+  .filter((i): i is NonNullable<typeof i> => Boolean(i));
+
+let continueExploring: ContinueExploringItem[] = [
+  ...manualCaseStudyLinks.map((c) => ({
+    title: c.data.title,
+    href: `/case-studies/${c.id}`,
+    kind: "Case Study" as const,
+  })),
+  ...manualInsightLinks.map((i) => ({
+    title: i.data.title,
+    href: `/insights/${i.id}`,
+    kind: "Insight" as const,
+  })),
+];
+
+if (continueExploring.length < 3) {
+  const otherCaseStudies = allCaseStudies.filter((c) => c.id !== entry.id);
+  const fallbackCaseStudies = rankByTagOverlap(entry.data, otherCaseStudies, 3);
+  const fallbackInsights = rankByTagOverlap(entry.data, allInsights, 3);
+
+  const existingHrefs = new Set(continueExploring.map((item) => item.href));
+  for (const c of [...fallbackCaseStudies, ...fallbackInsights]) {
+    if (continueExploring.length >= 3) break;
+    const isInsight = "category" in c.data;
+    const href = isInsight ? `/insights/${c.id}` : `/case-studies/${c.id}`;
+    if (existingHrefs.has(href)) continue;
+    continueExploring.push({
+      title: c.data.title,
+      href,
+      kind: isInsight ? "Insight" : "Case Study",
+    });
+    existingHrefs.add(href);
+  }
+}
+---
+
+<CaseStudyLayout
+  title={entry.data.title}
+  executiveSummary={entry.data.executiveSummary}
+  industry={entry.data.industry}
+  role={entry.data.role}
+  duration={entry.data.duration}
+  tags={entry.data.tags}
+  tools={entry.data.tools}
+  metrics={entry.data.metrics}
+  confidential={entry.data.confidential}
+  publishDate={entry.data.publishDate}
+  updatedDate={entry.data.updatedDate}
+  continueExploring={continueExploring}
+>
+  <Content />
+</CaseStudyLayout>

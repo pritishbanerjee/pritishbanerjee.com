@@ -1,0 +1,66 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Container from "@components/layout/Container.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import Card from "@components/ui/Card.astro";
+import Tag from "@components/ui/Tag.astro";
+
+/**
+ * Case Studies index — the proof-of-impact hub the homepage's Featured
+ * Case Studies section and every Core Expertise/Insights cross-link
+ * ultimately point back to. Featured entries lead, then the rest sort
+ * newest first. Draft entries are excluded from both the list and (via
+ * getStaticPaths in [slug].astro) from having a live URL at all.
+ */
+const allCaseStudies = (await getCollection("case-studies", ({ data }) => !data.draft)).sort(
+  (a, b) => {
+    if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+    return b.data.publishDate.valueOf() - a.data.publishDate.valueOf();
+  }
+);
+
+const breadcrumbItems = [
+  { name: "Home", url: "/" },
+  { name: "Case Studies", url: "/case-studies" },
+];
+---
+
+<BaseLayout
+  title="Case Studies"
+  description="Organic search case studies: technical SEO turnarounds, Google penalty recovery, and AI-search (GEO) programs, with real results."
+>
+  <Container class="py-16">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <h1 class="h1">Case Studies</h1>
+    <p class="mt-4 max-w-prose leading-relaxed text-ink-muted">
+      Selected engagements with a documented business challenge, the
+      diagnosis and strategy behind the work, and the measured result —
+      not a portfolio of screenshots.
+    </p>
+
+    {allCaseStudies.length === 0 ? (
+      <p class="mt-12 text-sm text-ink-muted">
+        Case studies are in progress — check back soon.
+      </p>
+    ) : (
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {allCaseStudies.map((entry) => (
+          <Card href={`/case-studies/${entry.id}`}>
+            <p class="eyebrow">{entry.data.industry}</p>
+            <h2 class="mt-2 text-base font-semibold text-ink">{entry.data.title}</h2>
+            <p class="mt-2 text-sm text-ink-muted">{entry.data.executiveSummary}</p>
+            {entry.data.tags.length > 0 && (
+              <div class="mt-4 flex flex-wrap gap-2">
+                {entry.data.tags.slice(0, 3).map((tag) => (
+                  <Tag label={tag} />
+                ))}
+              </div>
+            )}
+          </Card>
+        ))}
+      </div>
+    )}
+  </Container>
+</BaseLayout>
