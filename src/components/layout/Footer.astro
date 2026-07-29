@@ -1,0 +1,65 @@
+---
+import { footerNav, footerUtilityLinks } from "@data/nav";
+import { SITE } from "@data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-border">
+  <div class="mx-auto max-w-5xl px-6 py-12">
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
+      <div class="col-span-2 sm:col-span-1">
+        <p class="text-sm font-semibold text-ink">{SITE.name}</p>
+        <p class="mt-2 text-sm text-ink-muted">{SITE.jobTitleShort}</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="space-y-2">
+          {
+            footerNav.map((link) => (
+              <li>
+                <a href={link.href} class="text-sm text-ink-muted hover:text-ink">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div>
+        <ul class="space-y-2">
+          <li>
+            <a href={SITE.social.linkedin} class="text-sm text-ink-muted hover:text-ink" rel="me noopener" target="_blank">
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href={SITE.social.github} class="text-sm text-ink-muted hover:text-ink" rel="me noopener" target="_blank">
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a href={SITE.social.twitter} class="text-sm text-ink-muted hover:text-ink" rel="me noopener" target="_blank">
+              X / Twitter
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <ul class="space-y-2">
+          {
+            footerUtilityLinks.map((link) => (
+              <li>
+                <a href={link.href} class="text-sm text-ink-muted hover:text-ink">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    <p class="mt-10 text-xs text-ink-muted">
+      &copy; {year} {SITE.name}. All rights reserved.
+    </p>
+  </div>
+</footer>

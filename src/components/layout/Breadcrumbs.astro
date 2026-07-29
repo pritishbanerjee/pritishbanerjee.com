@@ -1,0 +1,38 @@
+---
+import JsonLd from "@components/seo/JsonLd.astro";
+import { buildBreadcrumbSchema, type BreadcrumbItem } from "@data/schema/breadcrumb";
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+// Single source for both the visible trail and its JSON-LD — the same
+// `items` array feeds both, so they can never drift out of sync
+// (architecture §4 / common technical SEO bug this avoids by design).
+const { items } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="mb-8">
+  <ol class="flex flex-wrap items-center gap-1.5 text-sm text-ink-muted">
+    {
+      items.map((item, index) => (
+        <>
+          <li>
+            {index === items.length - 1 ? (
+              <span aria-current="page" class="text-ink">
+                {item.name}
+              </span>
+            ) : (
+              <a href={item.url} class="hover:text-ink">
+                {item.name}
+              </a>
+            )}
+          </li>
+          {index < items.length - 1 && <li aria-hidden="true">/</li>}
+        </>
+      ))
+    }
+  </ol>
+</nav>
+
+<JsonLd schema={buildBreadcrumbSchema(items)} />
