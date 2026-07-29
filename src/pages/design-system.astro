@@ -1,0 +1,238 @@
+---
+/**
+ * Design system preview — NOT a real site page.
+ *
+ * This site has no SSR adapter (fully static output), so there's no
+ * way to make a route render in dev but vanish from the production
+ * build — an underscore-prefixed filename (Astro's usual "ignore this
+ * file" convention) excludes a page from routing in dev too, which
+ * would make it un-viewable entirely rather than dev-only. So instead
+ * this is a real, normal route, kept harmless in production two ways:
+ *   - `noindex` on <BaseLayout> — no search engine indexes it
+ *   - excluded via the sitemap `filter` in astro.config.mjs — it
+ *     never appears in sitemap-index.xml
+ * It does still ship as a static HTML file (a few KB, not linked from
+ * any nav) — an accepted, honest tradeoff rather than fighting the
+ * static-build model for a page nobody but a contributor will visit.
+ *
+ * Run `npm run dev` and open /design-system to review every
+ * component. Delete once real content pages make it redundant, or
+ * keep it as a living reference — either is fine.
+ */
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Container from "@components/layout/Container.astro";
+import Button from "@components/ui/Button.astro";
+import Card from "@components/ui/Card.astro";
+import Badge from "@components/ui/Badge.astro";
+import Tag from "@components/ui/Tag.astro";
+import Divider from "@components/ui/Divider.astro";
+import FormField from "@components/ui/FormField.astro";
+import Callout from "@components/mdx/Callout.astro";
+import MetricCard from "@components/mdx/MetricCard.astro";
+import ScreenshotFrame from "@components/mdx/ScreenshotFrame.astro";
+import Timeline from "@components/mdx/Timeline.astro";
+import BeforeAfter from "@components/mdx/BeforeAfter.astro";
+import placeholderScreenshot from "@/assets/design-system/placeholder-screenshot.svg";
+
+const swatches = [
+  { name: "surface", class: "bg-surface border border-border" },
+  { name: "surface-raised", class: "bg-surface-raised border border-border" },
+  { name: "ink", class: "bg-ink" },
+  { name: "ink-muted", class: "bg-ink-muted" },
+  { name: "border", class: "bg-border" },
+  { name: "accent", class: "bg-accent" },
+  { name: "error", class: "bg-error" },
+];
+---
+
+<BaseLayout title="Design System" noindex>
+  <Container class="space-y-20 py-16">
+    <section>
+      <p class="eyebrow">Reference</p>
+      <h1 class="h1 mt-2">Design System</h1>
+      <p class="mt-4 max-w-prose text-ink-muted">
+        Every reusable primitive in one place. Toggle dark mode with the
+        header control to check both themes.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-heading">Color tokens</h2>
+      <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {swatches.map((s) => (
+          <div>
+            <div class={`h-16 rounded ${s.class}`} />
+            <p class="mt-2 font-mono text-xs text-ink-muted">{s.name}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-heading">Typography</h2>
+      <div class="mt-4 space-y-3">
+        <p class="eyebrow">Eyebrow label</p>
+        <p class="eyebrow-accent">Eyebrow — accent variant</p>
+        <h3 class="h1">Heading 1 (.h1)</h3>
+        <p class="section-heading">Section heading (.section-heading)</p>
+        <p class="text-ink-muted">
+          Body copy in text-ink-muted, the default for supporting text.
+        </p>
+        <p>
+          <a href="#" class="text-link">Standalone inline link (.text-link)</a>
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-heading">Buttons</h2>
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        <Button variant="primary">Primary</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button variant="primary" size="sm">Small</Button>
+        <Button variant="primary" disabled>Disabled</Button>
+        <Button variant="secondary" href="#">As a link</Button>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-heading">Cards, badges, tags</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-3">
+        <Card>
+          <p class="text-sm font-medium text-ink">Static card</p>
+          <p class="mt-1 text-sm text-ink-muted">No href — not interactive.</p>
+        </Card>
+        <Card href="#">
+          <p class="text-sm font-medium text-ink">Linked card</p>
+          <p class="mt-1 text-sm text-ink-muted">Hover to see the border respond.</p>
+        </Card>
+        <Card padding="sm">
+          <p class="text-sm font-medium text-ink">Compact padding</p>
+          <p class="mt-1 text-sm text-ink-muted">padding=&quot;sm&quot;</p>
+        </Card>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <Badge>Verified</Badge>
+        <Badge>Featured</Badge>
+        <Tag label="technical-seo" />
+        <Tag label="geo" href="#" />
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-heading">Divider</h2>
+      <div class="mt-4">
+        <Divider />
+        <p class="mt-4 text-sm text-ink-muted">
+          Inline vertical: A <Divider orientation="vertical" class="mx-2" /> B
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-heading">Callouts</h2>
+      <div class="mt-4 space-y-4">
+        <Callout>This is a neutral note callout.</Callout>
+        <Callout variant="warning">This is a warning callout.</Callout>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-heading">Metric cards</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-3">
+        <MetricCard label="Organic traffic" before="12K/mo" after="48K/mo" timeframe="9 months" />
+        <MetricCard label="Keywords ranking top 3" before="40" after="310" />
+        <MetricCard label="Core Web Vitals" before="Poor" after="Good" />
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-heading">Before / after</h2>
+      <div class="mt-4">
+        <BeforeAfter>
+          <p slot="before" class="text-sm text-ink-muted">Old meta title pattern.</p>
+          <p slot="after" class="text-sm text-ink-muted">New meta title pattern.</p>
+        </BeforeAfter>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-heading">Screenshot frame</h2>
+      <div class="mt-4 max-w-md">
+        <ScreenshotFrame
+          image={placeholderScreenshot}
+          alt="Placeholder screenshot for the design system reference"
+          caption="ScreenshotFrame with a caption"
+        />
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-heading">Timeline</h2>
+      <div class="mt-4 max-w-md">
+        <Timeline>
+          <li><strong>Week 1</strong> — Technical audit completed.</li>
+          <li><strong>Week 3</strong> — Information architecture shipped.</li>
+          <li><strong>Week 8</strong> — Organic traffic up 40%.</li>
+        </Timeline>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-heading">Table</h2>
+      <div class="mt-4 max-w-md">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Organic sessions</td>
+              <td>48,200</td>
+            </tr>
+            <tr>
+              <td>Conversion rate</td>
+              <td>3.4%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-heading">Code block</h2>
+      <div class="content-body mt-4 max-w-md">
+        <pre><code>{`export const SITE = {\n  name: "Your Name",\n};`}</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-heading">Forms</h2>
+      <div class="mt-4 max-w-md space-y-5">
+        <FormField id="name" name="name" label="Name" required placeholder="Jane Doe" />
+        <FormField
+          id="email"
+          name="email"
+          label="Email"
+          type="email"
+          required
+          hint="We'll only use this to reply."
+        />
+        <FormField
+          id="email-invalid"
+          name="email-invalid"
+          label="Email (error state)"
+          type="email"
+          required
+          error="Enter a valid email address."
+        />
+        <FormField id="message" name="message" label="Message" multiline required />
+        <Button type="submit">Submit</Button>
+      </div>
+    </section>
+  </Container>
+</BaseLayout>
