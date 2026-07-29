@@ -283,6 +283,35 @@
   .content-body ol > * + * {
     margin-top: 0.5rem;
   }
+  /*
+   * Pull quotes — a native MDX blockquote (`> ...`), not a seventh MDX
+   * component. Convention (README "Content Authoring Guide"): the
+   * quote itself as one line, then an attribution line starting with
+   * an em dash as the last paragraph — that last paragraph gets the
+   * smaller/muted attribution treatment automatically via :last-child,
+   * no special MDX syntax required.
+   */
+  .content-body blockquote {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    border-left: 2px solid var(--color-accent);
+    padding-left: 1.25rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+  .content-body blockquote p {
+    color: var(--color-ink);
+  }
+  .content-body blockquote p:last-child {
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-muted);
+  }
+
   .content-body img {
     border-radius: var(--radius);
     border: 1px solid var(--color-border);
