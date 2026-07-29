@@ -1,0 +1,17 @@
+---
+interface Props {
+  schema: Record<string, unknown> | Record<string, unknown>[];
+}
+
+// Generic JSON-LD emitter. All schema-shaping logic lives in
+// src/data/schema/*.ts — this component only ever serialises what
+// it's given, never builds schema inline in a page or layout.
+const { schema } = Astro.props;
+const schemas = Array.isArray(schema) ? schema : [schema];
+---
+
+{
+  schemas.map((item) => (
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(item)} />
+  ))
+}
