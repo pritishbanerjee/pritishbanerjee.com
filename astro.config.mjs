@@ -41,6 +41,7 @@ export default defineConfig({
         "@data": fileURLToPath(new URL("./src/data", import.meta.url)),
         "@lib": fileURLToPath(new URL("./src/lib", import.meta.url)),
         "@styles": fileURLToPath(new URL("./src/styles", import.meta.url)),
+        "@assets": fileURLToPath(new URL("./src/assets", import.meta.url)),
       },
     },
   },
