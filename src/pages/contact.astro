@@ -1,0 +1,54 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Container from "@components/layout/Container.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import Card from "@components/ui/Card.astro";
+import { SITE } from "@data/site";
+
+/**
+ * Contact — deliberately simple. No contact form: building one that's
+ * only partially wired up (no backend/email-delivery integration
+ * exists yet) would be worse than a clean set of direct channels. Add
+ * a proper form later once there's somewhere for submissions to go.
+ */
+const breadcrumbItems = [
+  { name: "Home", url: "/" },
+  { name: "Contact", url: "/contact" },
+];
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with Pritish Banerjee — Head of SEO, available for senior search leadership roles across Asia-Pacific, Europe and North America."
+>
+  <Container width="prose" class="py-16">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <p class="eyebrow">Contact</p>
+    <h1 class="h1 mt-3">Get in touch</h1>
+    <p class="mt-5 leading-relaxed text-ink-muted">
+      Internationally mobile and relocation-ready — available for
+      permanent, full-time senior search leadership roles across
+      Asia-Pacific, Europe and North America.
+    </p>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      <Card href={`mailto:${SITE.contactEmail}`}>
+        <p class="eyebrow">Email</p>
+        <p class="mt-2 text-sm font-medium text-ink">{SITE.contactEmail}</p>
+      </Card>
+      <Card href={SITE.social.linkedin} class="hover:border-ink">
+        <p class="eyebrow">LinkedIn</p>
+        <p class="mt-2 text-sm font-medium text-ink">Connect on LinkedIn</p>
+      </Card>
+      <Card>
+        <p class="eyebrow">Location</p>
+        <p class="mt-2 text-sm font-medium text-ink">Kolkata, India</p>
+      </Card>
+      <Card>
+        <p class="eyebrow">Relocation</p>
+        <p class="mt-2 text-sm font-medium text-ink">Open to relocation worldwide</p>
+      </Card>
+    </div>
+  </Container>
+</BaseLayout>
