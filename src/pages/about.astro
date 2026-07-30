@@ -1,0 +1,130 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Container from "@components/layout/Container.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import Button from "@components/ui/Button.astro";
+import Timeline from "@components/mdx/Timeline.astro";
+
+/**
+ * About — recruiter-facing narrative, not autobiography. Every fact
+ * below is sourced from Pritish_Banerjee_Resume_2026 (Professional
+ * Summary, Selected Achievements, Professional Experience) — nothing
+ * invented. Client names named here (Mitsubishi, BT, PwC, CA NY
+ * Movers) are already public on the resume itself, which is a
+ * downloadable asset on this site — this is distinct from the
+ * confidential-by-default policy governing new Case Study writing,
+ * which covers engagements that were never named publicly to begin
+ * with.
+ */
+const breadcrumbItems = [
+  { name: "Home", url: "/" },
+  { name: "About", url: "/about" },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Pritish Banerjee — 17 years in organic search. Technical SEO, enterprise SEO governance, and entity-led AI search (GEO) strategy for international teams."
+  includePersonSchema
+>
+  <Container width="prose" class="py-16">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <p class="eyebrow">About</p>
+    <h1 class="h1 mt-3">
+      17 years turning organic search into a governed, technical discipline
+      — not a marketing afterthought.
+    </h1>
+
+    <p class="mt-7 leading-relaxed text-ink">
+      I direct technical SEO at depth: crawl and indexation architecture,
+      site migrations, Core Web Vitals, schema and DNS/CDN infrastructure —
+      alongside entity-led optimization for AI search, including
+      Generative Engine Optimization (GEO), LLM visibility and AI
+      Overviews. I've led SEO delivery across a 14-account multi-sector
+      portfolio, directed teams of up to 15, and recovered sites from
+      Google algorithm penalties for clients across North America and
+      Asia-Pacific. I set strategy and standards while staying hands-on
+      with the technical work itself, rather than handing it off once a
+      strategy document is signed off.
+    </p>
+
+    <h2 class="h2 mt-16">Career</h2>
+    <p class="mt-4 leading-relaxed text-ink-muted">
+      Fourteen years as Head of SEO at MissionOp Inc. — promoted from SEO
+      Executive & Analyst — owning strategy, delivery and client
+      governance across a multi-sector portfolio, including ranking 25+
+      priority commercial keywords into the top 10 and directing site
+      migrations and redirect strategy without losing organic performance
+      through platform change. Before that, four years directing a
+      15-person content team at Web Spiders, producing content programs
+      for Mitsubishi, BT and PwC. Since 2023, I've worked as an
+      independent SEO and web strategy advisor and consultant — most
+      recently leading a retained international client portfolio across
+      legal, eCommerce, SaaS and local-service sectors, with full
+      ownership of strategy, technical delivery, governance and
+      performance reporting.
+    </p>
+
+    <Timeline>
+      <li>
+        <strong>Senior SEO Consultant — Independent Practice</strong>,
+        International Client Portfolio (Mar 2025 – Present). Retained
+        senior SEO lead across legal, eCommerce, SaaS and local-service
+        sectors; full ownership of strategy, technical delivery,
+        governance and performance reporting.
+      </li>
+      <li>
+        <strong>Web Developer &amp; SEO Specialist</strong>, Terra Labs
+        Inc. (Jul 2024 – Feb 2025). SEO and web development under strict
+        advertising and compliance restrictions; strengthened Core Web
+        Vitals and security across WordPress/WooCommerce properties.
+      </li>
+      <li>
+        <strong>SEO &amp; Web Strategy Advisor</strong>, BidRank Pvt Ltd.
+        (Dec 2023 – Jun 2024). Advised firm leadership on service
+        strategy, delivery standards and operational scalability.
+      </li>
+      <li>
+        <strong>Head of SEO</strong>, MissionOp Inc. (Jun 2009 – Nov 2023).
+        14-year tenure, promoted from SEO Executive &amp; Analyst — owned
+        SEO strategy, delivery and client governance across a 14-account
+        multi-sector portfolio.
+      </li>
+      <li>
+        <strong>Web Content Manager</strong>, Web Spiders (Aug 2004 – May
+        2009). Directed a 15-person content team producing content
+        programs for Mitsubishi, BT and PwC.
+      </li>
+    </Timeline>
+
+    <h2 class="h2 mt-16">Business impact, not just rankings</h2>
+    <p class="mt-4 leading-relaxed text-ink-muted">
+      Increased organic traffic 42% in four months for an eCommerce
+      client through crawl and indexation remediation, internal linking
+      and search-intent content. Recovered 82% of lost organic traffic
+      for CA NY Movers after a Google algorithm penalty, restoring
+      commercial rankings and inbound lead volume. Established AI search
+      programs securing brand citation in AI Overviews and LLM answers —
+      entity SEO, Knowledge Graph alignment, semantic structuring and
+      schema — applied at scale with SEO automation and prompt
+      engineering.
+    </p>
+
+    <h2 class="h2 mt-16">Availability</h2>
+    <p class="mt-4 leading-relaxed text-ink-muted">
+      Based in Kolkata, India, and internationally mobile — available for
+      permanent, full-time senior search leadership roles across
+      Asia-Pacific, Europe and North America.
+    </p>
+
+    <div class="mt-12 flex flex-wrap items-center gap-4 border-t border-border pt-8">
+      <Button href="/resume" variant="primary" size="lg">
+        View Interactive Résumé
+      </Button>
+      <Button href="/contact" variant="secondary" size="lg">
+        Get in Touch
+      </Button>
+    </div>
+  </Container>
+</BaseLayout>
