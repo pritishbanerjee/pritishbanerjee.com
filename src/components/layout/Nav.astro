@@ -15,7 +15,9 @@ function isActive(href: string) {
         href={link.href}
         aria-current={isActive(link.href) ? "page" : undefined}
         class={`text-sm transition-colors ${
-          isActive(link.href) ? "text-ink font-medium" : "text-ink-muted hover:text-ink"
+          isActive(link.href)
+            ? "font-medium text-accent"
+            : "text-ink-muted hover:text-ink"
         }`}
       >
         {link.label}
