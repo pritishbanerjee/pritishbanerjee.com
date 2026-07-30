@@ -3,15 +3,22 @@
  * Homepage.
  *
  * Revised section order (supersedes the original architecture §6
- * plan — see project notes for the full reasoning): Hero -> Featured
- * Case Studies -> Core Technical Expertise -> Interactive Resume
- * Preview -> Testimonials -> Latest Insights -> Closing CTA.
+ * plan — see project notes for the full reasoning): Hero -> Trust
+ * Builders -> Core Technical Expertise -> Featured Case Studies ->
+ * Interactive Resume Preview -> Testimonials -> Latest Insights ->
+ * Closing CTA.
  *
  * "Executive Value Proposition" and a standalone "Career Metrics"
  * section were cut: both duplicated content the Hero already carries
  * (headline/paragraph and the stat bar, respectively). Richer metrics
  * belong inside individual case studies, not a floating repeat of the
  * same four numbers.
+ *
+ * Trust Builders added during the executive design pass — sits
+ * immediately after Hero so a recruiter reaches "why hire this
+ * person" (five short pillars) before the fuller Core Expertise
+ * breakdown, rather than jumping straight from headline to competency
+ * list with nothing in between.
  *
  * Build order does not match display order above, because several
  * sections depend on content collections that are still empty
@@ -23,10 +30,12 @@
  */
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Hero from "@components/home/Hero.astro";
+import TrustBuilders from "@components/home/TrustBuilders.astro";
 import CoreExpertise from "@components/home/CoreExpertise.astro";
 ---
 
 <BaseLayout title="Home" includePersonSchema>
   <Hero />
+  <TrustBuilders />
   <CoreExpertise />
 </BaseLayout>

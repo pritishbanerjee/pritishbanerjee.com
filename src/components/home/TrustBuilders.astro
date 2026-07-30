@@ -1,0 +1,54 @@
+---
+import Container from "@components/layout/Container.astro";
+
+/**
+ * Trust Builders — new section added during the executive design
+ * pass, sitting between Hero and Core Technical Expertise. The Hero
+ * establishes identity and headline proof; this section exists so a
+ * recruiter has "why hire this person" in five short, scannable lines
+ * before reaching the fuller competency breakdown in Core Expertise.
+ * Deliberately not a card grid (Core Expertise already owns that
+ * treatment) — a plain, divider-based list reads as a quieter,
+ * quicker-to-scan register, and gives the homepage some rhythm
+ * variation instead of three sections in a row using the same layout.
+ *
+ * Every line is resume-traceable — no new claims, only compressed
+ * restatements of what Hero/About already establish, re-angled as
+ * five distinct "why me" pillars rather than one continuous narrative.
+ */
+const pillars = [
+  {
+    title: "Enterprise SEO Leadership",
+    copy: "Directed SEO delivery across 14 client accounts and teams of up to 15.",
+  },
+  {
+    title: "Technical SEO at Scale",
+    copy: "Crawl architecture, site migrations and indexation governance across complex, multi-site portfolios.",
+  },
+  {
+    title: "AI Search & LLM Optimization",
+    copy: "Entity SEO and GEO programs built for AI Overviews and LLM visibility.",
+  },
+  {
+    title: "Organic Growth Strategy",
+    copy: "Search-intent content and topical authority that convert visibility into pipeline.",
+  },
+  {
+    title: "Revenue-Focused SEO",
+    copy: "82% traffic recovery and 42% growth, delivered through defensible technical work.",
+  },
+];
+---
+
+<section class="border-b border-border">
+  <Container class="py-16 md:py-20">
+    <div class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+      {pillars.map((pillar) => (
+        <div class="border-t border-border pt-5">
+          <h2 class="h3">{pillar.title}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{pillar.copy}</p>
+        </div>
+      ))}
+    </div>
+  </Container>
+</section>
