@@ -41,7 +41,7 @@ const stats = [
 ---
 
 <section class="hero-grid-bg border-b border-border">
-  <Container class="grid gap-12 py-24 md:grid-cols-[1.4fr_1fr] md:items-center md:py-32 lg:gap-20">
+  <Container class="relative z-[1] grid gap-12 py-24 md:grid-cols-[1.4fr_1fr] md:items-center md:py-32 lg:gap-20">
     <div>
       <p class="eyebrow">
         {SITE.jobTitleShort} · Organic Growth &amp; AI Search Leader
@@ -147,14 +147,36 @@ const stats = [
    * the approved visual language, kept subtle enough to read as
    * texture rather than decoration. Scoped to this component only;
    * not worth promoting to a global utility for a single use.
+   *
+   * BUG FIX: this used to live directly on .hero-grid-bg (the
+   * <section> itself, which also wraps every piece of real content).
+   * mask-image masks an element's ENTIRE painted box — background and
+   * every descendant — not just its background-image layer. Combined
+   * with a gradient that has no hard stop (black fading continuously
+   * to transparent by 90%, not "solid until 90% then cut"), that
+   * washed out the headline, paragraph, buttons, metrics, portrait and
+   * relocation card, since all of them sit within the masked box.
+   * Moved the grid + mask onto a ::before pseudo-element positioned
+   * behind the content instead, so the mask only ever touches the
+   * decorative layer. Container gets position:relative + z-[1] so the
+   * real content unambiguously stacks above it.
    */
   .hero-grid-bg {
+    position: relative;
+  }
+  .hero-grid-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
     background-image:
       linear-gradient(to right, var(--color-border) 1px, transparent 1px),
       linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
     background-size: 48px 48px;
     /* Fades the grid out toward the bottom of the section instead of
-       cutting off sharply at the border. */
+       cutting off sharply at the border. Safe here — this pseudo-
+       element has no content of its own to wash out. */
     -webkit-mask-image: linear-gradient(to bottom, black, transparent 90%);
     mask-image: linear-gradient(to bottom, black, transparent 90%);
   }
