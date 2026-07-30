@@ -1,7 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import Container from "@components/layout/Container.astro";
 import Button from "@components/ui/Button.astro";
 import { SITE } from "@data/site";
+import portrait from "@assets/images/portrait.png";
 
 /**
  * Homepage hero — the only homepage section built in this phase (see
@@ -19,10 +21,16 @@ import { SITE } from "@data/site";
  * portrait column's share of the grid, enlarged the headline via a
  * utility override on top of the shared .h1 class (Tailwind's
  * utilities layer outranks @layer components, so this doesn't fork
- * .h1 for every other page that uses it — see global.css), redesigned
- * the relocation line as a bordered-accent banner matching Callout's
- * existing visual language, and disabled the Case Studies CTA (that
- * page doesn't exist yet) instead of linking to a dead route.
+ * .h1 for every other page that uses it — see global.css), and
+ * redesigned the relocation line as a bordered-accent banner matching
+ * Callout's existing visual language.
+ *
+ * Launch pass: replaced the placeholder portrait with the real photo
+ * (loading="eager" + fetchpriority="high" since this is the page's LCP
+ * element — the one image on the site that should NOT lazy-load), and
+ * re-enabled the secondary CTA now that /case-studies is a real page
+ * (a professional "in preparation" state, not a 404) rather than a
+ * disabled "Coming Soon" button.
  */
 const stats = [
   { value: "17", label: "Years in organic search" },
@@ -84,13 +92,8 @@ const stats = [
         >
           Download Résumé
         </Button>
-        <Button
-          variant="secondary"
-          size="lg"
-          disabled
-          title="Case Studies is coming soon"
-        >
-          Case Studies — Coming Soon
+        <Button href="/case-studies" variant="secondary" size="lg">
+          View Case Studies
         </Button>
       </div>
 
@@ -107,29 +110,32 @@ const stats = [
 
     <div class="mx-auto w-full max-w-[21.5rem]">
       <!--
-        TODO: replace with a real professional portrait. Placeholder
-        only — per architecture, no stock photography ships here
-        permanently; this exists so the layout is proven before the
-        real asset arrives. Capped at 21.5rem (344px) — roughly a
-        20-25% reduction from the previous unconstrained width
-        (~439px at this container size), per review feedback that the
-        portrait was competing with the headline for attention.
+        Real portrait. Capped at 21.5rem (344px) — roughly a 20-25%
+        reduction from an earlier unconstrained width, per review
+        feedback that the portrait was competing with the headline for
+        attention (see prior commit history).
+
+        This is the page's LCP element, so it's the one image on the
+        site that should NOT lazy-load — loading="eager" plus
+        fetchpriority="high" gets it requested immediately instead of
+        competing with everything else for bandwidth. object-fit: cover
+        inside a fixed 4:5 frame crops only marginally against the
+        source's native ~3:4 ratio, matching "do not over-crop."
+        widths/sizes let the browser pick an AVIF/WebP variant sized for
+        this exact display width instead of shipping one oversized file
+        to every viewport.
       -->
-      <div class="flex aspect-[4/5] items-center justify-center rounded border border-border bg-surface-raised">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1"
-          class="h-14 w-14 text-ink-muted"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="8" r="4" />
-          <path d="M4 20c0-4.418 3.582-8 8-8s8 3.582 8 8" />
-        </svg>
+      <div class="overflow-hidden rounded border border-border">
+        <Image
+          src={portrait}
+          alt={`${SITE.name}, ${SITE.jobTitleShort}`}
+          widths={[344, 480, 688]}
+          sizes="(min-width: 768px) 344px, 80vw"
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-[4/5] w-full object-cover"
+        />
       </div>
-      <p class="mt-2 text-center text-xs text-ink-muted">Portrait placeholder</p>
     </div>
   </Container>
 </section>
