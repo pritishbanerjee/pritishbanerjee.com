@@ -83,22 +83,30 @@ const clusters = [
   },
 ];
 
-const tools = [
-  "GA4",
-  "Google Search Console",
-  "Looker Studio",
-  "Google Tag Manager",
-  "Screaming Frog",
-  "Ahrefs",
-  "SEMrush",
-  "Moz",
-  "WordPress",
-  "WooCommerce",
-  "Shopify",
-  "Yoast SEO",
-  "Rank Math",
-  "Firecrawl",
-  "Apify",
+/**
+ * Art direction pass: the flat 15-item tag list read as visually
+ * disconnected — no logical grouping, just a wrapped wall of pills.
+ * Regrouped into the same category logic already used on the
+ * Interactive Résumé's Core Technologies section, so the two pages
+ * stay consistent rather than inventing a second taxonomy.
+ */
+const toolGroups = [
+  {
+    label: "Analytics",
+    tools: ["GA4", "Google Search Console", "Looker Studio", "Google Tag Manager"],
+  },
+  {
+    label: "Technical SEO",
+    tools: ["Screaming Frog", "Ahrefs", "SEMrush", "Moz"],
+  },
+  {
+    label: "CMS & Commerce",
+    tools: ["WordPress", "WooCommerce", "Shopify", "Yoast SEO", "Rank Math"],
+  },
+  {
+    label: "AI & Automation",
+    tools: ["Firecrawl", "Apify"],
+  },
 ];
 ---
 
@@ -110,7 +118,7 @@ const tools = [
       delegated, not outsourced.
     </p>
 
-    <div class="mt-12 grid gap-5 sm:grid-cols-2">
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
       {clusters.map((cluster) => (
         <Card padding="md">
           <div class="flex items-center gap-3">
@@ -138,11 +146,18 @@ const tools = [
       ))}
     </div>
 
-    <div class="mt-12 border-t border-border pt-8">
+    <div class="mt-10 border-t border-border pt-8">
       <p class="eyebrow">Tools &amp; Platforms</p>
-      <div class="mt-4 flex flex-wrap gap-2">
-        {tools.map((tool) => (
-          <Tag label={tool} />
+      <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {toolGroups.map((group) => (
+          <div>
+            <p class="text-xs font-medium text-ink-muted">{group.label}</p>
+            <div class="mt-2.5 flex flex-wrap gap-2">
+              {group.tools.map((tool) => (
+                <Tag label={tool} />
+              ))}
+            </div>
+          </div>
         ))}
       </div>
     </div>
