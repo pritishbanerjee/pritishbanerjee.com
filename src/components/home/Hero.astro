@@ -31,6 +31,14 @@ import portrait from "@assets/images/portrait.png";
  * re-enabled the secondary CTA now that /case-studies is a real page
  * (a professional "in preparation" state, not a 404) rather than a
  * disabled "Coming Soon" button.
+ *
+ * Executive design pass: secondary CTA demoted from a bordered
+ * "secondary" button to "ghost" + arrow — two same-weight buttons were
+ * competing with each other; only Download Résumé should read as the
+ * primary action. Metrics enlarged/re-spaced for more command (no
+ * color added — purely type/rhythm, per design brief). Portrait gets a
+ * soft shadow + a tiny accent corner mark instead of sitting flat
+ * against the grid background.
  */
 const stats = [
   { value: "17", label: "Years in organic search" },
@@ -92,17 +100,28 @@ const stats = [
         >
           Download Résumé
         </Button>
-        <Button href="/case-studies" variant="secondary" size="lg">
+        <Button href="/case-studies" variant="ghost" size="lg" class="gap-1.5">
           View Case Studies
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
         </Button>
       </div>
 
-      <dl class="hero-stats mt-14 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-border pt-8 sm:grid-cols-4">
+      <!--
+        Metrics are the strongest proof points on the page, so they get
+        the most deliberate typographic treatment on the page after the
+        headline: larger on wider viewports, tight tracking so a
+        multi-digit number reads as one solid unit rather than loose
+        characters, and generous top padding so the row reads as its
+        own quiet "results" beat rather than a trailing footnote.
+      -->
+      <dl class="hero-stats mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border pt-9 sm:grid-cols-4">
         {stats.map((stat) => (
           <div>
             <dt class="sr-only">{stat.label}</dt>
-            <dd class="font-metric text-3xl text-ink">{stat.value}</dd>
-            <p class="eyebrow mt-1.5">{stat.label}</p>
+            <dd class="font-metric text-3xl tracking-tight text-ink sm:text-4xl">{stat.value}</dd>
+            <p class="eyebrow mt-2">{stat.label}</p>
           </div>
         ))}
       </dl>
@@ -124,8 +143,15 @@ const stats = [
         widths/sizes let the browser pick an AVIF/WebP variant sized for
         this exact display width instead of shipping one oversized file
         to every viewport.
+
+        Executive design pass: added a soft, low-spread shadow (a
+        photograph resting on the page, not "placed beside text") and a
+        small accent corner mark — the same restrained device used on
+        the site's own OG image — so the frame reads as a considered
+        composition rather than a cropped snapshot. Both are decoration
+        on the frame only; the photo itself is untouched.
       -->
-      <div class="overflow-hidden rounded border border-border">
+      <div class="hero-portrait-frame overflow-hidden rounded-md border border-border">
         <Image
           src={portrait}
           alt={`${SITE.name}, ${SITE.jobTitleShort}`}
@@ -190,5 +216,26 @@ const stats = [
       border-left: 1px solid var(--color-border);
       padding-left: 1.5rem;
     }
+  }
+
+  /* Portrait elevation: a soft, wide, low-opacity shadow rather than a
+     tight/dark one — reads as "resting on the page" rather than a
+     drop-shadow effect. Kept deliberately subtle in both themes (no
+     separate dark-mode override needed — a black shadow at 8% still
+     registers as gentle lift against a dark surface without looking
+     like a glow). The accent corner mark is intentionally tiny (12px)
+     — an intentional detail, not a decorative flourish. */
+  .hero-portrait-frame {
+    position: relative;
+    box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.18);
+  }
+  .hero-portrait-frame::after {
+    content: "";
+    position: absolute;
+    top: 0.875rem;
+    left: 0.875rem;
+    width: 0.75rem;
+    height: 2px;
+    background-color: var(--color-accent);
   }
 </style>
