@@ -5,6 +5,7 @@ import Container from "@components/layout/Container.astro";
 import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
 import Card from "@components/ui/Card.astro";
 import Tag from "@components/ui/Tag.astro";
+import Button from "@components/ui/Button.astro";
 
 /**
  * Case Studies index — the proof-of-impact hub the homepage's Featured
@@ -41,9 +42,21 @@ const breadcrumbItems = [
     </p>
 
     {allCaseStudies.length === 0 ? (
-      <p class="mt-12 text-sm text-ink-muted">
-        Case studies are in progress — check back soon.
-      </p>
+      <div class="mt-12 max-w-prose rounded border border-border bg-surface-raised p-6">
+        <p class="section-heading">Detailed case studies are in preparation</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+          Full write-ups — including the technical diagnosis, recovery
+          strategy and measured outcome behind each engagement — are
+          currently being documented and will publish here. In the
+          meantime, the Interactive Résumé covers the full engagement
+          history and headline results.
+        </p>
+        <div class="mt-5">
+          <Button href="/resume" variant="secondary" size="sm">
+            View Interactive Résumé
+          </Button>
+        </div>
+      </div>
     ) : (
       <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {allCaseStudies.map((entry) => (
