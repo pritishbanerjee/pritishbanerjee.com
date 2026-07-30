@@ -18,8 +18,13 @@
  *
  * Palette intent (architecture §14): near-black/near-white base, one
  * restrained accent, no decorative gradients or multi-accent schemes.
- * Brand accent color is a placeholder (TODO Phase 2 content pass) —
- * swap --color-accent once a final brand color is confirmed.
+ *
+ * Accent color is confirmed (executive design pass): a deep,
+ * deliberately desaturated blue rather than a bright/SaaS blue —
+ * reserved strictly for links, interactive states, icons, focus
+ * indicators, active navigation and small highlights. Never a large
+ * background fill; the site should read as monochrome with one
+ * disciplined accent, not "blue-branded."
  */
 @theme {
   --color-surface: #fafafa;
@@ -27,7 +32,7 @@
   --color-ink: #0a0a0b;
   --color-ink-muted: #52525b;
   --color-border: #e4e4e7;
-  --color-accent: #2563eb; /* placeholder accent — confirm brand color */
+  --color-accent: #1d4ed8;
   --color-accent-ink: #ffffff;
   /* The one deliberate exception to "single accent" (architecture
      §14): form validation needs a color distinct from links/accent,
@@ -159,6 +164,19 @@
     .h2 {
       font-size: 1.875rem; /* sm:text-3xl */
     }
+  }
+
+  /* Component-level heading — a role title, a card title, a subsection
+     within a page (About's Experience entries, a Trust pillar title).
+     One step below .h2, one step above .section-heading — introduced
+     during the executive design pass to replace ad hoc "text-base
+     font-semibold" repeated across About/Resume. */
+  .h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    line-height: 1.4;
   }
 
   /* Mid-weight subsection heading — "Key takeaways", "Continue
