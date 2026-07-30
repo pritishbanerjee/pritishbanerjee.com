@@ -1,5 +1,6 @@
 ---
 import Container from "./Container.astro";
+import Button from "@components/ui/Button.astro";
 import { footerNav, footerUtilityLinks } from "@data/nav";
 import { SITE } from "@data/site";
 
@@ -14,11 +15,32 @@ const socialLinks = [
   { label: "GitHub", href: SITE.social.github },
   { label: "X / Twitter", href: SITE.social.twitter },
 ].filter((link) => link.href);
+
+/**
+ * Executive design pass: the footer previously jumped straight into
+ * four link columns — functional, but it read as an afterthought
+ * rather than the conclusion of the site. Now opens with a short
+ * closing statement (resume-grounded compression of the Hero/Trust
+ * Builders positioning, not a new claim) and a bg-surface-raised tint
+ * so the section reads as a deliberate closing zone rather than a
+ * continuation of whatever section happens to sit above it.
+ */
+const closingStatement =
+  "Technical depth, strategic leadership and AI-ready search — applied to sustainable organic growth, not vanity rankings.";
 ---
 
-<footer class="border-t border-border">
-  <Container class="py-12">
-    <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
+<footer class="border-t border-border bg-surface-raised">
+  <Container class="py-16">
+    <div class="flex flex-col gap-6 border-b border-border pb-10 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+      <p class="h3 max-w-lg font-medium leading-snug text-ink sm:text-lg">
+        {closingStatement}
+      </p>
+      <Button href="/contact" variant="primary" size="md" class="shrink-0">
+        Get in Touch
+      </Button>
+    </div>
+
+    <div class="mt-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
       <div class="col-span-2 sm:col-span-1">
         <p class="text-sm font-semibold text-ink">{SITE.name}</p>
         <p class="mt-2 text-sm text-ink-muted">{SITE.jobTitleShort}</p>
@@ -63,6 +85,7 @@ const socialLinks = [
         </ul>
       </div>
     </div>
+
     <p class="mt-10 text-xs text-ink-muted">
       &copy; {year} {SITE.name}. All rights reserved.
     </p>
