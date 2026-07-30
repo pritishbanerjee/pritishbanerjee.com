@@ -1,0 +1,261 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Container from "@components/layout/Container.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import Button from "@components/ui/Button.astro";
+import Tag from "@components/ui/Tag.astro";
+
+/**
+ * Interactive Résumé — the full, ATS-parseable CV in page form
+ * (architecture: "Resume" renamed "Interactive Resume", off the
+ * literal filename). Every fact is reproduced from
+ * Pritish_Banerjee_Resume_2026 verbatim or near-verbatim; nothing is
+ * invented, and no Certifications section is added since the resume
+ * doesn't list any (Education & Languages is used instead — see resume
+ * source of truth, same rule the rest of this site follows).
+ *
+ * Client names here (Mitsubishi, BT, PwC, CA NY Movers) match the
+ * resume's own choices about what to name and what to generalize
+ * ("a long-distance moving client" in Experience vs. "CA NY Movers" in
+ * Selected Achievements) — reproduced exactly as authored, not
+ * altered either direction.
+ */
+const breadcrumbItems = [
+  { name: "Home", url: "/" },
+  { name: "Interactive Résumé", url: "/resume" },
+];
+
+const experience = [
+  {
+    title: "Senior SEO Consultant",
+    company: "Independent Practice — International Client Portfolio",
+    dates: "Mar 2025 – Present",
+    bullets: [
+      "Direct SEO strategy and delivery for an international client portfolio, governing technical architecture, topical authority planning, content systems and executive reporting against lead and revenue targets.",
+      "Turned around eCommerce organic performance, rebuilding crawl architecture, internal linking and content systems to lift traffic 42%.",
+      "Led penalty recovery for a long-distance moving client, rebuilding content quality and backlink profile to restore 82% of lost organic traffic.",
+      "Standardized technical SEO frameworks across client accounts — crawl budget, indexation control, site architecture, Core Web Vitals, schema and CMS performance.",
+      "Established AI search programs securing brand citation in AI Overviews and LLM answers — entity SEO, Knowledge Graph alignment, semantic structuring and schema — with prompt engineering and SEO automation applied at scale.",
+      "Own performance reporting through GA4, Google Search Console and Looker Studio, translating organic results into pipeline and revenue narratives for business owners and marketing leads.",
+    ],
+  },
+  {
+    title: "Web Developer & SEO Specialist",
+    company: "Terra Labs Inc.",
+    dates: "Jul 2024 – Feb 2025",
+    bullets: [
+      "Delivered SEO and web development for a cannabis-sector business under strict advertising and compliance restrictions, sustaining organic visibility where paid and promotional channels were unavailable.",
+      "Strengthened site speed, Core Web Vitals and security across WordPress and WooCommerce properties, eliminating technical defects that suppressed crawlability and conversion.",
+      "Lifted organic rankings across priority commercial categories by restructuring metadata, information architecture and internal linking.",
+      "Delivered measurable visibility into organic acquisition by deploying analytics and tracking infrastructure, and aligned web, content and compliance requirements across cross-functional teams.",
+    ],
+  },
+  {
+    title: "SEO & Web Strategy Advisor",
+    company: "BidRank Pvt Ltd.",
+    dates: "Dec 2023 – Jun 2024",
+    bullets: [
+      "Advised the leadership of a web development and SEO firm on service strategy, delivery standards and operational scalability.",
+      "Raised delivery consistency and reduced rework by standardizing technical and on-page SEO practice across client projects.",
+      "Built internal delivery capability by mentoring junior developers and SEO staff in technical auditing and indexation management, and supported client acquisition through an established industry network.",
+    ],
+  },
+  {
+    title: "Head of SEO",
+    company: "MissionOp Inc.",
+    dates: "Jun 2009 – Nov 2023",
+    note: "Promoted from SEO Executive & Analyst. 14-year tenure owning SEO strategy, delivery and client governance across a multi-sector portfolio.",
+    bullets: [
+      "Headed SEO for 14 concurrent client accounts, owning delivery standards, resourcing and client governance across a multi-sector portfolio.",
+      "Ranked 25+ priority commercial keywords into the top 10, expanding qualified organic entry points in competitive service markets.",
+      "Restored organic performance for clients hit by Google algorithm updates and manual penalties, directing technical audits that resolved crawl, indexation, duplication and site architecture defects.",
+      "Preserved rankings and traffic through platform change by directing site migrations and redirect strategy across client properties.",
+      "Owned keyword strategy and topical content roadmaps using Ahrefs, SEMrush and Moz, guiding copywriting teams on search-intent-led content and securing high-authority backlinks through media outreach and digital PR.",
+      "Chaired client performance reviews against agreed KPIs, shaping forward strategy and sustaining multi-year client retention.",
+      "Owned web server, domain, DNS, CDN, IP and AutoSSL administration, providing infrastructure-level technical control beyond conventional SEO scope.",
+    ],
+  },
+  {
+    title: "Web Content Manager",
+    company: "Web Spiders",
+    dates: "Aug 2004 – May 2009",
+    note: "Promoted from Business Development Executive.",
+    bullets: [
+      "Directed a 15-person content team producing creative and technical web content, owning content and distribution strategy across client and in-house web properties.",
+      "Produced content programs for Mitsubishi, BT and PwC, including whitepapers and client-facing guides.",
+      "Previously led a 10-person sales team selling web development services, building early commercial and people leadership experience.",
+    ],
+  },
+];
+
+const coreCompetencies = [
+  "Technical SEO & Site Architecture",
+  "Crawl & Indexation Strategy",
+  "Website Migrations",
+  "Core Web Vitals",
+  "Schema & Structured Data",
+  "JavaScript SEO",
+  "Multi-Site SEO Management",
+  "SEO Strategy & Roadmapping",
+  "Generative Engine Optimization (GEO)",
+  "AI Search & LLM Optimization",
+  "Entity SEO & Knowledge Graph Optimization",
+  "Semantic SEO & Topical Authority",
+  "Search Everywhere Optimization",
+  "Content Strategy",
+  "Keyword Research & Search Intent Mapping",
+  "Penalty Recovery",
+  "Link Acquisition & Digital PR",
+  "eCommerce SEO",
+  "Local SEO & Google Business Profile",
+  "Conversion Rate Optimization",
+  "SEO Governance",
+  "SEO Automation",
+  "Analytics & Reporting",
+  "Stakeholder Management",
+  "Team Leadership",
+];
+
+const toolCategories = [
+  {
+    title: "Analytics & Reporting",
+    tools: ["Google Analytics 4 (GA4)", "Google Search Console", "Looker Studio", "Google Tag Manager"],
+  },
+  {
+    title: "SEO Platforms",
+    tools: ["Screaming Frog", "Ahrefs", "SEMrush", "Moz"],
+  },
+  {
+    title: "Technical SEO",
+    tools: [
+      "Site migrations",
+      "Crawl & log analysis",
+      "Indexation control",
+      "Schema markup & structured data",
+      "Core Web Vitals",
+      "Canonicalization",
+      "Redirect management",
+      "Internal linking architecture",
+    ],
+  },
+  {
+    title: "AI Search & Automation",
+    tools: [
+      "Generative Engine Optimization (GEO)",
+      "LLM optimization",
+      "AI Overviews visibility",
+      "Entity SEO & Knowledge Graph alignment",
+      "Prompt engineering",
+      "Firecrawl",
+      "Apify",
+    ],
+  },
+  {
+    title: "CMS & eCommerce",
+    tools: ["WordPress", "WooCommerce", "Shopify", "Yoast SEO", "Rank Math"],
+  },
+  {
+    title: "Infrastructure & Paid",
+    tools: ["Cloudflare CDN", "DNS", "cPanel", "SSL/AutoSSL", "Web server administration", "Google Ads/PPC", "MailChimp", "Klaviyo"],
+  },
+];
+---
+
+<BaseLayout
+  title="Interactive Résumé"
+  description="Pritish Banerjee — Head of SEO. 17 years in organic search: full experience history, core competencies and technical skills."
+>
+  <Container class="py-16">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <div class="flex flex-wrap items-start justify-between gap-6">
+      <div>
+        <p class="eyebrow">Interactive Résumé</p>
+        <h1 class="h1 mt-3">Pritish Banerjee</h1>
+        <p class="mt-2 text-ink-muted">
+          Head of SEO · Senior SEO Manager · Organic Growth Leader
+        </p>
+      </div>
+      <Button href="/resume/Pritish-Banerjee-Resume.pdf" download variant="primary" size="lg">
+        Download PDF
+      </Button>
+    </div>
+
+    <h2 class="h2 mt-16">Career Summary</h2>
+    <p class="mt-4 max-w-prose leading-relaxed text-ink-muted">
+      SEO leader with 17 years in organic search, accountable for programs
+      that convert search visibility into qualified pipeline and revenue.
+      Directs technical SEO at depth — crawl and indexation architecture,
+      site migrations, Core Web Vitals, schema and DNS/CDN infrastructure
+      — alongside entity-led optimization for AI search (GEO, LLM
+      visibility, AI Overviews). Has led delivery across 14 client
+      accounts, directed teams of up to 15, recovered sites from Google
+      penalties, and served international clients across North America
+      and Asia-Pacific. Sets strategy and standards while staying
+      hands-on.
+    </p>
+
+    <h2 class="h2 mt-16">Experience</h2>
+    <div class="mt-6 space-y-10">
+      {experience.map((role) => (
+        <div class="border-t border-border pt-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 class="text-base font-semibold text-ink">
+              {role.title} <span class="font-normal text-ink-muted">— {role.company}</span>
+            </h3>
+            <p class="eyebrow shrink-0">{role.dates}</p>
+          </div>
+          {role.note && <p class="mt-1 text-sm text-ink-muted">{role.note}</p>}
+          <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-muted">
+            {role.bullets.map((bullet) => (
+              <li class="pl-4 -indent-4">
+                <span aria-hidden="true">– </span>{bullet}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="h2 mt-16">Core Competencies</h2>
+    <div class="mt-5 flex flex-wrap gap-2">
+      {coreCompetencies.map((skill) => (
+        <Tag label={skill} />
+      ))}
+    </div>
+
+    <h2 class="h2 mt-16">Core Technologies</h2>
+    <div class="mt-6 grid gap-6 sm:grid-cols-2">
+      {toolCategories.map((category) => (
+        <div>
+          <p class="section-heading">{category.title}</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {category.tools.map((tool) => (
+              <Tag label={tool} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="h2 mt-16">Education &amp; Languages</h2>
+    <p class="mt-4 max-w-prose leading-relaxed text-ink-muted">
+      Bachelor of Arts (English), First Class — Indira Gandhi National
+      Open University (IGNOU), India, 2015–2019. Completed alongside
+      full-time employment.
+    </p>
+    <p class="mt-2 max-w-prose leading-relaxed text-ink-muted">
+      Languages: English (full professional proficiency), Hindi (full
+      professional proficiency), Bengali (native).
+    </p>
+
+    <div class="mt-12 flex flex-wrap items-center gap-4 border-t border-border pt-8">
+      <Button href="/resume/Pritish-Banerjee-Resume.pdf" download variant="primary" size="lg">
+        Download PDF
+      </Button>
+      <Button href="/contact" variant="secondary" size="lg">
+        Get in Touch
+      </Button>
+    </div>
+  </Container>
+</BaseLayout>
