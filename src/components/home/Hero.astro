@@ -49,7 +49,7 @@ const stats = [
 ---
 
 <section class="hero-grid-bg border-b border-border">
-  <Container class="relative z-[1] grid gap-12 py-24 md:grid-cols-[1.4fr_1fr] md:items-center md:py-32 lg:gap-20">
+  <Container class="relative z-[1] grid gap-12 py-20 md:grid-cols-[1.4fr_1fr] md:items-center md:py-28 lg:gap-20">
     <div>
       <p class="eyebrow">
         {SITE.jobTitleShort} · Organic Growth &amp; AI Search Leader
@@ -96,7 +96,6 @@ const stats = [
           download
           variant="primary"
           size="lg"
-          class="shadow-sm"
         >
           Download Résumé
         </Button>
@@ -110,17 +109,19 @@ const stats = [
 
       <!--
         Metrics are the strongest proof points on the page, so they get
-        the most deliberate typographic treatment on the page after the
-        headline: larger on wider viewports, tight tracking so a
-        multi-digit number reads as one solid unit rather than loose
-        characters, and generous top padding so the row reads as its
-        own quiet "results" beat rather than a trailing footnote.
+        the most deliberate typographic treatment after the headline:
+        larger on wider viewports, semibold (matching every heading
+        weight in the type scale, rather than the mono font's default
+        regular weight) so the numbers command attention on their own,
+        tight tracking so a multi-digit number reads as one solid unit,
+        and enough top padding to read as its own quiet "results" beat
+        without stretching the section further than it needs to.
       -->
-      <dl class="hero-stats mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border pt-9 sm:grid-cols-4">
+      <dl class="hero-stats mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border pt-8 sm:grid-cols-4">
         {stats.map((stat) => (
           <div>
             <dt class="sr-only">{stat.label}</dt>
-            <dd class="font-metric text-3xl tracking-tight text-ink sm:text-4xl">{stat.value}</dd>
+            <dd class="font-metric text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{stat.value}</dd>
             <p class="eyebrow mt-2">{stat.label}</p>
           </div>
         ))}
@@ -186,6 +187,17 @@ const stats = [
    * behind the content instead, so the mask only ever touches the
    * decorative layer. Container gets position:relative + z-[1] so the
    * real content unambiguously stacks above it.
+   *
+   * Art direction pass: the grid should read as Hero decoration, not
+   * page decoration — it was previously still faintly present almost
+   * to the bottom of the section. Changed the mask from a single
+   * continuous fade (solid at the top, still ~10% visible all the way
+   * to the section's bottom edge) to a three-stop gradient that holds
+   * solid behind the headline/copy, then fades out entirely by the
+   * time the metrics row begins — so the grid has fully resolved to
+   * transparent before Trust Builders starts, and the seam between
+   * Hero and the next section is texture-to-plain rather than
+   * texture-still-fading-to-plain.
    */
   .hero-grid-bg {
     position: relative;
@@ -203,18 +215,21 @@ const stats = [
     /* Fades the grid out toward the bottom of the section instead of
        cutting off sharply at the border. Safe here — this pseudo-
        element has no content of its own to wash out. */
-    -webkit-mask-image: linear-gradient(to bottom, black, transparent 90%);
-    mask-image: linear-gradient(to bottom, black, transparent 90%);
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 35%, transparent 68%);
+    mask-image: linear-gradient(to bottom, black 0%, black 35%, transparent 68%);
   }
 
   /* Thin dividers between stats on wider rows, echoing Stripe/Linear
      stat-bar treatments without adding a new component. These are
      Hero's own elements (not slotted content), so — unlike Timeline's
-     :global() case — the scoping attribute reaches them directly. */
+     :global() case — the scoping attribute reaches them directly.
+     Padding widened slightly (1.5rem -> 1.75rem) to give the bolder,
+     semibold metric values more room to breathe next to the divider
+     rather than crowding it. */
   @media (min-width: 640px) {
     .hero-stats > div:not(:nth-child(4n + 1)) {
       border-left: 1px solid var(--color-border);
-      padding-left: 1.5rem;
+      padding-left: 1.75rem;
     }
   }
 
