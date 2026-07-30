@@ -56,6 +56,16 @@ npm run preview   # serve the production build locally
 
 Node 20+ required (`.nvmrc` pins 22, matching what CI uses).
 
+**If an `<Image>` renders as a broken icon (alt text visible, image itself
+not loading) after `npm install`:** `sharp` (Astro's default image
+processing library) ships platform-specific prebuilt binaries and can fail
+to install silently on some setups, particularly Windows. It's pinned as an
+explicit dependency here (not left as Astro's own optional dependency) so a
+failed install surfaces as a real `npm install` error instead of a silently
+broken image at runtime — if you hit this, delete `node_modules` and
+`package-lock.json` and reinstall; if it still fails, see
+[sharp's installation troubleshooting](https://sharp.pixelplumbing.com/install).
+
 ## Project structure
 
 ```
