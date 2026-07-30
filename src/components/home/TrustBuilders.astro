@@ -15,6 +15,17 @@ import Container from "@components/layout/Container.astro";
  * Every line is resume-traceable — no new claims, only compressed
  * restatements of what Hero/About already establish, re-angled as
  * five distinct "why me" pillars rather than one continuous narrative.
+ *
+ * Art direction pass: added a small heading above the grid. Without
+ * it, five bordered columns after the Hero read as an unlabeled data
+ * dump — the heading gives a reader one second of orientation ("this
+ * is the case for hiring him") before they start scanning pillars.
+ * Kept to .section-heading weight (a notch below a real .h2) so it
+ * reads as a quiet frame for the section rather than competing with
+ * Core Technical Expertise's heading right below it. "Why Organizations
+ * Hire Me" was chosen over more common alternatives ("Why Work With
+ * Me", "What I Bring") for being plain and factual rather than
+ * marketing-toned, in keeping with the rest of the site's voice.
  */
 const pillars = [
   {
@@ -42,10 +53,11 @@ const pillars = [
 
 <section class="border-b border-border">
   <Container class="py-16 md:py-20">
-    <div class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+    <h2 class="section-heading">Why Organizations Hire Me</h2>
+    <div class="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
       {pillars.map((pillar) => (
         <div class="border-t border-border pt-5">
-          <h2 class="h3">{pillar.title}</h2>
+          <h3 class="h3">{pillar.title}</h3>
           <p class="mt-2 text-sm leading-relaxed text-ink-muted">{pillar.copy}</p>
         </div>
       ))}
