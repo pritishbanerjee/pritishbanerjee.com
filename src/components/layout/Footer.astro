@@ -24,14 +24,20 @@ const socialLinks = [
  * Builders positioning, not a new claim) and a bg-surface-raised tint
  * so the section reads as a deliberate closing zone rather than a
  * continuation of whatever section happens to sit above it.
+ *
+ * Art direction pass: trimmed the section's own padding and the two
+ * internal stacking gaps (py-16->14, pb-10->8, mt-10->8 x2) so the
+ * closing statement + CTA read as the last beat of the page finishing
+ * cleanly, rather than a fourth full-height section the reader has to
+ * scroll through after they've already reached the conclusion.
  */
 const closingStatement =
   "Technical depth, strategic leadership and AI-ready search — applied to sustainable organic growth, not vanity rankings.";
 ---
 
 <footer class="border-t border-border bg-surface-raised">
-  <Container class="py-16">
-    <div class="flex flex-col gap-6 border-b border-border pb-10 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+  <Container class="py-14">
+    <div class="flex flex-col gap-6 border-b border-border pb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
       <p class="h3 max-w-lg font-medium leading-snug text-ink sm:text-lg">
         {closingStatement}
       </p>
@@ -40,7 +46,7 @@ const closingStatement =
       </Button>
     </div>
 
-    <div class="mt-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
+    <div class="mt-8 grid grid-cols-2 gap-8 sm:grid-cols-4">
       <div class="col-span-2 sm:col-span-1">
         <p class="text-sm font-semibold text-ink">{SITE.name}</p>
         <p class="mt-2 text-sm text-ink-muted">{SITE.jobTitleShort}</p>
@@ -86,7 +92,7 @@ const closingStatement =
       </div>
     </div>
 
-    <p class="mt-10 text-xs text-ink-muted">
+    <p class="mt-8 text-xs text-ink-muted">
       &copy; {year} {SITE.name}. All rights reserved.
     </p>
   </Container>
