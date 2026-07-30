@@ -18,10 +18,24 @@ import Tag from "@components/ui/Tag.astro";
  * pointing at an Insights category page that doesn't exist yet would
  * repeat the exact dead-link problem already fixed on the Hero's
  * secondary CTA.
+ *
+ * Executive design pass: added one small hand-rolled icon per cluster
+ * (accent-colored, no background fill) for faster scanability, and
+ * promoted cluster titles from .section-heading to the new .h3 class
+ * for a touch more visual weight now that they're sharing the line
+ * with an icon.
+ */
+/**
+ * One hand-rolled line icon per cluster (no icon library — matches
+ * the project's existing pattern of inline SVGs in Callout/Hero).
+ * Rendered in the accent color, deliberately small (20px, no
+ * background fill) — icons are one of the color system's approved
+ * accent use cases, alongside links/focus/active-nav.
  */
 const clusters = [
   {
     title: "Technical SEO & Architecture",
+    icon: "M4 6h16M4 12h16M4 18h10", // stacked lines: architecture/structure
     items: [
       "Crawl & Indexation Strategy",
       "Website Migrations",
@@ -33,6 +47,7 @@ const clusters = [
   },
   {
     title: "AI Search & GEO",
+    icon: "M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8", // sparkle/spark
     items: [
       "Generative Engine Optimization (GEO)",
       "AI Search & LLM Optimization",
@@ -43,6 +58,7 @@ const clusters = [
   },
   {
     title: "Growth Strategy & Recovery",
+    icon: "M4 17l5-5 4 4 7-8M20 8h-4M20 8v4", // trend line with arrow
     items: [
       "SEO Strategy & Roadmapping",
       "Penalty Recovery",
@@ -56,6 +72,7 @@ const clusters = [
   },
   {
     title: "Leadership & Governance",
+    icon: "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20c0-3.314 2.686-6 6-6s6 2.686 6 6M16 8a2.5 2.5 0 1 0 0-5M16.5 14c2.485 0 4.5 2.239 4.5 5", // two people: leadership/team
     items: [
       "SEO Governance",
       "SEO Automation",
@@ -93,11 +110,26 @@ const tools = [
       delegated, not outsourced.
     </p>
 
-    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+    <div class="mt-12 grid gap-5 sm:grid-cols-2">
       {clusters.map((cluster) => (
         <Card padding="md">
-          <h3 class="section-heading">{cluster.title}</h3>
-          <ul class="mt-4 space-y-2 text-sm text-ink-muted">
+          <div class="flex items-center gap-3">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-5 w-5 shrink-0 text-accent"
+              aria-hidden="true"
+            >
+              <path d={cluster.icon} />
+            </svg>
+            <h3 class="h3">{cluster.title}</h3>
+          </div>
+          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-muted">
             {cluster.items.map((item) => (
               <li>{item}</li>
             ))}
@@ -106,7 +138,7 @@ const tools = [
       ))}
     </div>
 
-    <div class="mt-10 border-t border-border pt-8">
+    <div class="mt-12 border-t border-border pt-8">
       <p class="eyebrow">Tools &amp; Platforms</p>
       <div class="mt-4 flex flex-wrap gap-2">
         {tools.map((tool) => (
