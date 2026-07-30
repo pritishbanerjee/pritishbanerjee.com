@@ -113,6 +113,7 @@ const insights = defineCollection({
       tags: z.array(z.string()).default([]),
       keyTakeaways: z.array(z.string()).min(1),
       relatedCaseStudies: z.array(z.string()).default([]),
+      relatedInsights: z.array(z.string()).default([]),
       ogImage: image().optional(),
       publishDate: z.date(),
       updatedDate: z.date().optional(),

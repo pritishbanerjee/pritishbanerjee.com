@@ -1,0 +1,69 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Container from "@components/layout/Container.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import Card from "@components/ui/Card.astro";
+import Button from "@components/ui/Button.astro";
+
+/**
+ * Insights index — mirrors case-studies/index.astro's structure and
+ * empty-state pattern for consistency. Newest-first, featured entries
+ * lead. Draft entries excluded here and (via getStaticPaths in
+ * [slug].astro) from having a live URL at all.
+ */
+const allInsights = (await getCollection("insights", ({ data }) => !data.draft)).sort(
+  (a, b) => {
+    if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+    return b.data.publishDate.valueOf() - a.data.publishDate.valueOf();
+  }
+);
+
+const breadcrumbItems = [
+  { name: "Home", url: "/" },
+  { name: "Insights", url: "/insights" },
+];
+---
+
+<BaseLayout
+  title="Insights"
+  description="Technical SEO, GEO/AI search and organic growth insights from Pritish Banerjee, Head of SEO."
+>
+  <Container class="py-16">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <h1 class="h1">Insights</h1>
+    <p class="mt-4 max-w-prose leading-relaxed text-ink-muted">
+      Perspective on technical SEO, generative engine optimization and
+      organic growth strategy — grounded in delivery, not general
+      commentary.
+    </p>
+
+    {allInsights.length === 0 ? (
+      <div class="mt-12 max-w-prose rounded border border-border bg-surface-raised p-6">
+        <p class="section-heading">New insights are in preparation</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+          Upcoming pieces will cover technical SEO, GEO/AI search
+          visibility and organic growth strategy. In the meantime, Core
+          Technical Expertise on the homepage covers the disciplines this
+          section will expand on.
+        </p>
+        <div class="mt-5">
+          <Button href="/#core-technical-expertise" variant="secondary" size="sm">
+            View Core Technical Expertise
+          </Button>
+        </div>
+      </div>
+    ) : (
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {allInsights.map((entry) => (
+          <Card href={`/insights/${entry.id}`}>
+            <p class="eyebrow-accent">{entry.data.category.replace(/-/g, " ")}</p>
+            <h2 class="mt-2 text-base font-semibold text-ink">{entry.data.title}</h2>
+            <p class="mt-2 text-sm text-ink-muted">{entry.data.description}</p>
+          </Card>
+        ))}
+      </div>
+    )}
+  </Container>
+</BaseLayout>

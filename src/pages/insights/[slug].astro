@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from "astro:content";
+import InsightLayout from "@layouts/InsightLayout.astro";
+import type { ContinueExploringItem } from "@components/mdx/ContinueExploring.astro";
+import { rankByTagOverlap } from "@lib/related-content";
+import { estimateReadingTime } from "@lib/reading-time";
+
+// Mirrors case-studies/[slug].astro — draft entries get no static path
+// at all, not just a "draft" label.
+export async function getStaticPaths() {
+  const entries = await getCollection("insights", ({ data }) => !data.draft);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const readingTime = estimateReadingTime(entry.body ?? "");
+
+const [allCaseStudies, allInsights] = await Promise.all([
+  getCollection("case-studies", ({ data }) => !data.draft),
+  getCollection("insights", ({ data }) => !data.draft),
+]);
+
+const manualCaseStudyLinks = entry.data.relatedCaseStudies
+  .map((slug) => allCaseStudies.find((c) => c.id === slug))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+const manualInsightLinks = entry.data.relatedInsights
+  .map((slug) => allInsights.find((i) => i.id === slug))
+  .filter((i): i is NonNullable<typeof i> => Boolean(i));
+
+let continueExploring: ContinueExploringItem[] = [
+  ...manualCaseStudyLinks.map((c) => ({
+    title: c.data.title,
+    href: `/case-studies/${c.id}`,
+    kind: "Case Study" as const,
+  })),
+  ...manualInsightLinks.map((i) => ({
+    title: i.data.title,
+    href: `/insights/${i.id}`,
+    kind: "Insight" as const,
+  })),
+];
+
+if (continueExploring.length < 3) {
+  const otherInsights = allInsights.filter((i) => i.id !== entry.id);
+  const fallbackInsights = rankByTagOverlap(entry.data, otherInsights, 3);
+  const fallbackCaseStudies = rankByTagOverlap(entry.data, allCaseStudies, 3);
+
+  const existingHrefs = new Set(continueExploring.map((item) => item.href));
+  for (const i of [...fallbackInsights, ...fallbackCaseStudies]) {
+    if (continueExploring.length >= 3) break;
+    const isInsight = "category" in i.data;
+    const href = isInsight ? `/insights/${i.id}` : `/case-studies/${i.id}`;
+    if (existingHrefs.has(href)) continue;
+    continueExploring.push({
+      title: i.data.title,
+      href,
+      kind: isInsight ? "Insight" : "Case Study",
+    });
+    existingHrefs.add(href);
+  }
+}
+---
+
+<InsightLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  category={entry.data.category}
+  tags={entry.data.tags}
+  keyTakeaways={entry.data.keyTakeaways}
+  publishDate={entry.data.publishDate}
+  updatedDate={entry.data.updatedDate}
+  readingTime={readingTime}
+  continueExploring={continueExploring}
+>
+  <Content />
+</InsightLayout>
