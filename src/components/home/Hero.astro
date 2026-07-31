@@ -59,13 +59,20 @@ const stats = [
         Turning organic search into pipeline and revenue — not just rankings.
       </h1>
 
+      <!--
+        Final art direction pass: trimmed ~17% (three sentences down to
+        two, same facts and order) — after a strong, short headline the
+        original paragraph's density slowed the scan. No meaning cut,
+        no claim added: same 17 years / 14 accounts / teams of 15 /
+        penalty-recovery / geography, just fewer words carrying them.
+      -->
       <p class="mt-7 max-w-prose leading-relaxed text-ink">
-        17 years leading organic search programs, from crawl architecture and
-        site migrations to entity-led optimization for AI Overviews and LLM
+        17 years leading organic search — from crawl architecture and site
+        migrations to entity-led optimization for AI Overviews and LLM
         visibility. I've directed SEO delivery across 14 client accounts, led
-        teams of up to 15, and recovered sites from Google penalties for
-        clients across North America and Asia-Pacific. I set strategy and
-        standards while staying hands-on with the technical work.
+        teams up to 15, and recovered penalized sites across North America
+        and Asia-Pacific — setting strategy while staying hands-on
+        technically.
       </p>
 
       <div class="mt-6 flex items-start gap-3 rounded border-l-2 border-accent bg-surface-raised px-5 py-4">
@@ -128,12 +135,21 @@ const stats = [
       </dl>
     </div>
 
-    <div class="mx-auto w-full max-w-[21.5rem]">
+    <div class="mx-auto w-full max-w-[21.5rem] md:-translate-y-3">
       <!--
         Real portrait. Capped at 21.5rem (344px) — roughly a 20-25%
         reduction from an earlier unconstrained width, per review
         feedback that the portrait was competing with the headline for
         attention (see prior commit history).
+
+        Final art direction pass: nudged up 12px on md+ only. The grid
+        row uses items-center, and the text column is much taller than
+        the portrait, so centering put the portrait's optical weight
+        noticeably below the headline's baseline — it read as trailing
+        the headline rather than balancing it. A translate (not a
+        margin/padding change) lifts it toward the headline without
+        touching the grid's layout math or the mobile stacked view,
+        where this imbalance doesn't occur.
 
         This is the page's LCP element, so it's the one image on the
         site that should NOT lazy-load — loading="eager" plus
