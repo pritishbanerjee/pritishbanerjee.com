@@ -16,6 +16,16 @@
  * content. Testimonials and Certifications have neither pages nor
  * content yet, so they're left out of navigation entirely rather than
  * linking to a 404 — add them back once those pages exist.
+ *
+ * Executive QA pass: nav label shortened from "Interactive Résumé" to
+ * "Résumé". "Interactive" describes the page's format, not what a
+ * recruiter is scanning for — in a lean 3-item nav, every label should
+ * be instantly recognizable to both a human and an ATS. Kept the
+ * "Résumé" spelling (not "Resume" or "CV") to match the "Download
+ * Résumé" button and OG copy already used site-wide, rather than
+ * introducing a second term for the same artifact. The /resume page
+ * itself still introduces the fuller "Interactive Résumé" framing in
+ * its own heading, where the added context is useful rather than noise.
  */
 export type NavLink = {
   label: string;
@@ -24,7 +34,7 @@ export type NavLink = {
 
 export const primaryNav: NavLink[] = [
   { label: "About", href: "/about" },
-  { label: "Interactive Résumé", href: "/resume" },
+  { label: "Résumé", href: "/resume" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -33,7 +43,7 @@ export const footerNav: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Insights", href: "/insights" },
-  { label: "Interactive Résumé", href: "/resume" },
+  { label: "Résumé", href: "/resume" },
   { label: "Contact", href: "/contact" },
 ];
 
